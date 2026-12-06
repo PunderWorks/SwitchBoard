@@ -15,7 +15,7 @@ switch can turn that power on and off. There is no firmware and no microcontroll
   gate low to turn the output on.
 - **Every part is through-hole.** The board may be milled on a Makera CNC without plated holes,
   so power pours go on the bottom (the soldered side), mirrored on top for a plated fab board.
-- **Four M3 mounting holes**, board-only KiCad footprints with copper keep-outs. Stackup doesn't
+- **Two M3 mounting holes**, board-only KiCad footprints with copper keep-outs. Stackup doesn't
   place them, and a sync keeps them.
 - **No fuse on the board.** A blade fuse sits upstream and is sized for the wiring.
 - **Two layers.** Use copper pours on both sides for the 10 A path.

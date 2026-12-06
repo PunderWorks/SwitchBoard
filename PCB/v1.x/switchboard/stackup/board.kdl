@@ -46,7 +46,7 @@
 // is assumed to be keyed. If the input is reversed, Q1's body diode passes it to the load. The
 // remote-switch lead carries battery voltage on pin 1, behind the same upstream fuse.
 //
-// The four unplated M3 mounting holes (H1-H4) are board-only footprints in the KiCad layout, as on
+// The two unplated M3 mounting holes (H2, H3) are board-only footprints in the KiCad layout, as on
 // the PowerBoards boards, so they stay out of the purchasing BOM. Copper is kept clear of each.
 use "@stackup/connector/terminal-block"
 use "@stackup/passives"

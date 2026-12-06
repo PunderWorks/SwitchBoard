@@ -70,7 +70,7 @@ Stock on 2026-12-06:
   100 nF, 50 V X7R radial capacitor with 2.5 mm lead spacing fits C1 and C2.
 - The resistors, capacitors, zener and 2N7000 cost cents. Buy 10 of each as spares.
 
-Not on the BOM: four M3 screws and standoffs for the mounting holes.
+Not on the BOM: two M3 screws and standoffs for the mounting holes.
 
 Mating parts for the switch lead (not on the board): a JST XHP-3 housing and SXH-001T-P0.6 crimp
 contacts (22-28 AWG; JST XH datasheet), or a pre-crimped XH 3-pin lead.
@@ -84,11 +84,11 @@ and compare it after any part change.
 
 ## Board
 
-- 35.15 × 24.1 mm, two layers, four unplated M3 mounting holes 3.6 mm in from each corner.
-  Copper stays 3.5 mm clear of each hole's center, so a screw head or standoff can't short
-  anything.
+- 35.15 × 24.1 mm, two layers, two unplated M3 mounting holes in opposite corners (top right
+  and bottom left), 3.6 mm in from each edge. Copper stays 3.5 mm clear of each hole's center,
+  so a screw head or standoff can't short anything.
 - Power goes in on the left (J1) and out on the right (J2). On both terminals +24 V is the
-  top pole and GND the bottom one.
+  top pole and GND the bottom one; the back silkscreen marks each pole + and −.
 - VIN, VOUT and GND are copper pours on **both** layers. The bottom layer alone carries the full
   current, so a board milled without plated holes (on a Makera, for example) works as long as
   every part is soldered on the bottom. On a plated board from a fab such as JLCPCB, the top pours
