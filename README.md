@@ -84,7 +84,7 @@ and compare it after any part change.
 
 ## Board
 
-- 35.15 × 24.1 mm, two layers, two unplated M3 mounting holes in opposite corners (top right
+- 37.7 × 24.1 mm, two layers, two unplated M3 mounting holes in opposite corners (top right
   and bottom left), 3.6 mm in from each edge. Copper stays 3.5 mm clear of each hole's center,
   so a screw head or standoff can't short anything.
 - Power goes in on the left (J1) and out on the right (J2). On both terminals +24 V is the
