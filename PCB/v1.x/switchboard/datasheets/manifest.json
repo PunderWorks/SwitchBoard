@@ -1,4 +1,10 @@
 {
+  "2N7002": {
+    "fetched": "2026-12-06",
+    "file": "2N7002.pdf",
+    "sha256": "3984debf5b29376201b1042ba3d174c38f6dc6023ffec218d2f95ea843dc4d20",
+    "url": "https://www.diodes.com/assets/Datasheets/ds11303.pdf"
+  },
   "JST_XH": {
     "fetched": "2026-11-05",
     "file": "JST_XH.pdf",

@@ -10,8 +10,9 @@ switch can turn that power on and off. There is no firmware and no microcontroll
 - **Current:** 10 A maximum, the rating of the slip ring downstream.
 - **High-side P-channel switch.** Power in and power out are on WAGO 2601-1102 through-hole
   terminal blocks, through a Vishay SUP70101EL (TO-220). GND passes straight through, so the
-  load's ground never floats. A low-power switch on a JST XH 2-pin header (the same XH family as
-  Amidala v2) pulls the gate low to turn the output on.
+  load's ground never floats. A remote switch on a JST XH 3-pin header (1 BAT+, 2 SW, 3 GND: the
+  same pinout as DroidPowerSense's pins 1-3, so lit switches work) drives a 2N7002 that pulls the
+  gate low to turn the output on.
 - **No fuse on the board.** A blade fuse sits upstream and is sized for the wiring.
 - **Two layers.** Use copper pours on both sides for the 10 A path.
 - Keep it simple. Don't add parts that the job doesn't need.
