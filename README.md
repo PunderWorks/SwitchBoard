@@ -84,16 +84,23 @@ and compare it after any part change.
 
 ## Board
 
-- 37.7 × 24.1 mm, two layers, two unplated M3 mounting holes in opposite corners (top right
-  and bottom left), 3.6 mm in from each edge. Copper stays 3.5 mm clear of each hole's center,
-  so a screw head or standoff can't short anything.
+- 37.7 × 29.5 mm, two layers, two unplated M3 mounting holes on a diagonal (top left and bottom
+  right), 3.6 mm in from each edge. The bottom one sits under J2, in the GND copper. Copper stays 3.5 mm clear of each hole's center, so a screw head or standoff can't
+  short anything.
 - Power goes in on the left (J1) and out on the right (J2). On both terminals +24 V is the
-  top pole and GND the bottom one; the back silkscreen marks each pole + and −.
-- VIN, VOUT and GND are copper pours on **both** layers. The bottom layer alone carries the full
-  current, so a board milled without plated holes (on a Makera, for example) works as long as
-  every part is soldered on the bottom. On a plated board from a fab such as JLCPCB, the top pours
-  share the current.
-- The small signal traces (gate drive and the switch input) are routed by hand.
+  top pole and GND the bottom one; + and − are marked on the top silkscreen, just above and
+  below each terminal at its wire entry.
+- **Everything routes on the bottom layer**, so a board milled without plated holes (on a Makera,
+  for example) works with no jumpers, as long as every part is soldered on the bottom:
+  - The 10 A path is three pours: VIN from J1+ down the left of Q1 to its source (bottom pin),
+    VOUT from Q1's drain (middle pin) across to J2+, and GND from J1− to J2− along the bottom
+    edge.
+  - The control parts sit in a strip along the top edge, outside that loop. Q1's gate is its top
+    pin, so it reaches them without crossing a pour; they take VIN from above J1 and GND from a
+    strip up the right edge.
+- The same pours are on the top layer too, so a plated board from a fab such as JLCPCB carries
+  the current on both layers.
+- The narrowest part of the power path is the VIN column beside Q1, about 3.5 mm wide over 4 mm.
 - The mounting holes are KiCad *board-only* footprints, so they stay off the BOM and a Stackup
   sync leaves them alone.
 
@@ -102,7 +109,9 @@ and compare it after any part change.
 | Path | Contents |
 |---|---|
 | [`PCB/v1.x/switchboard/`](PCB/v1.x/switchboard) | Stackup circuit design (`stackup/`), KiCad layout, and datasheets |
+| [`PCB/libraries/`](PCB/libraries) | Footprints shared by every board version (the PunderWorks logo) |
 | [`scripts/spice/`](scripts/spice) | ngspice simulation of the switch |
+| [`scripts/make_logo_footprint.py`](scripts/make_logo_footprint.py) | Turns the logo PNG into its silkscreen footprint |
 
 ## Development
 
