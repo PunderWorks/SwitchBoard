@@ -11,8 +11,12 @@ switch can turn that power on and off. There is no firmware and no microcontroll
 - **High-side P-channel switch.** Power in and power out are on WAGO 2601-1102 through-hole
   terminal blocks, through a Vishay SUP70101EL (TO-220). GND passes straight through, so the
   load's ground never floats. A remote switch on a JST XH 3-pin header (1 BAT+, 2 SW, 3 GND: the
-  same pinout as DroidPowerSense's pins 1-3, so lit switches work) drives a 2N7002 that pulls the
+  same pinout as DroidPowerSense's pins 1-3, so lit switches work) drives a 2N7000 that pulls the
   gate low to turn the output on.
+- **Every part is through-hole.** The board may be milled on a Makera CNC without plated holes,
+  so power pours go on the bottom (the soldered side), mirrored on top for a plated fab board.
+- **Four M3 mounting holes**, board-only KiCad footprints with copper keep-outs. Stackup doesn't
+  place them, and a sync keeps them.
 - **No fuse on the board.** A blade fuse sits upstream and is sized for the wiring.
 - **Two layers.** Use copper pours on both sides for the 10 A path.
 - Keep it simple. Don't add parts that the job doesn't need.

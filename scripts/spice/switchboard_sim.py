@@ -33,11 +33,11 @@ VALUES = dict(R_GS="10k", R_SER="10k", C_GS="100n", R_SWS="100k", R_SWPD="100k",
 # RDS(on) 10.1 mΩ max at -10 V (p. 2); Ciss 7000 pF, Crss 170 pF typ at VDS -50 V (p. 2);
 # IDM -240 A for 100 µs (p. 1).
 VTH = (1.5, 2.5)
-# 2N7002 (Diodes DS11303 Rev. 33-2): VGS(th) 1.0-2.5 V; RDS(on) 7.5 Ω max at VGS 5 V (p. 2).
-VTH_Q2 = (1.0, 2.5)
+# 2N7000 (onsemi "2N7000, 2N7002, NDS7002A", p. 2): VGS(th) 0.8-3.0 V; RDS(on) 5 Ω max at VGS 10 V.
+VTH_Q2 = (0.8, 3.0)
 VGS_ABS_MAX = 20.0
 IDM = 240.0
-# MMSZ5245B (onsemi MMSZ5221B series): VZ 14.25-15.75 V at 8.5 mA (p. 3).
+# 1N5245B (onsemi 1N5221B-1N5252B, DO-35): VZ 14.25-15.75 V at 8.5 mA (p. 2).
 VZ_MIN = 14.25
 # FLEX 24 V is a 6S Li-ion pack: 25.2 V full, 21.6 V nominal. 12 V is a deep-discharge margin.
 VIN_CORNERS = (12.0, 18.0, 21.6, 25.2)
@@ -64,7 +64,7 @@ def netlist(vin, rise="1u", vth=2.5, vth2=2.5, cgd="170p", switch="PWL(0 0 10 0)
 .model PFET PMOS(LEVEL=1 VTO={-vth} KP=13 LAMBDA=0.001)
 .model DBODY D(IS=1e-9 N=1.5 RS=2m)
 .model DZ15 D(IS=1e-12 N=1 BV=15 IBV=8.5m RS=16)
-.model NFET NMOS(LEVEL=1 VTO={vth2} KP=0.05 LAMBDA=0.01)
+.model NFET NMOS(LEVEL=1 VTO={vth2} KP=0.03 LAMBDA=0.01)
 {switch_model('SWM', ron=0.5)}
 Vbat vbat 0 {ramp(vin, rise)}
 Rsrc vbat vsrc {R_SRC}

@@ -16,8 +16,8 @@
 // 12 V to 25.2 V so a deeply discharged pack still switches cleanly.
 //
 // Control: SW high turns Q2 on through R_SWS / R_SWPD, which halve it: VGS(Q2) = 6 V at 12 V,
-// 12.6 V at 25.2 V, past the 2N7002's 2.5 V maximum threshold and under its ±20 V limit
-// (Diodes DS11303 p. 2). R_SWPD holds Q2 off while the switch is open, and C_SW (with the 50 kΩ
+// 12.6 V at 25.2 V, past the 2N7000's 3.0 V maximum threshold and under its ±20 V limit
+// (onsemi 2N7000 p. 2). R_SWPD holds Q2 off while the switch is open, and C_SW (with the 50 kΩ
 // of the divider, 5 ms) filters noise picked up on a long switch lead. Q2 pulls Q1's gate down
 // through R_SER.
 //
@@ -31,7 +31,7 @@
 // --no-cgs). With it the gate moves under 0.8 V. It also slows Q1's edges, which keeps inrush into
 // a load capacitor down (130 A peak into 1000 µF, under the 240 A IDM).
 //
-// Timing (simulated): on 0.7-3.5 ms after the switch closes; off 9-26 ms after it opens, set by
+// Timing (simulated): on 0.6-4.4 ms after the switch closes; off 7-28 ms after it opens, set by
 // C_SW discharging through R_SWPD. The output's own 90-10 % edge is 0.3-0.4 ms, so Q1 spends
 // little time in its linear region at turn-off.
 //
@@ -45,9 +45,10 @@
 // No fuse and no reverse-polarity protection: a blade fuse sits upstream, and the battery adapter
 // is assumed to be keyed. If the input is reversed, Q1's body diode passes it to the load. The
 // remote-switch lead carries battery voltage on pin 1, behind the same upstream fuse.
+//
+// The four unplated M3 mounting holes (H1-H4) are board-only footprints in the KiCad layout, as on
+// the PowerBoards boards, so they stay out of the purchasing BOM. Copper is kept clear of each.
 use "@stackup/connector/terminal-block"
-use "@stackup/discrete/diode/zener"
-use "@stackup/discrete/fet/2n7002"
 use "@stackup/passives"
 use "./parts.kdl"
 
@@ -60,32 +61,30 @@ design switchboard {
         note="Remote switch: 1 BAT+, 2 SW, 3 GND (DroidPowerSense J_SW pins 1-3)"
 
     place sup70101el "Q1" designator="Q1"
-    place nfet-2n7002 "Q2" designator="Q2" footprint="Package_TO_SOT_SMD:SOT-23" \
-        manufacturer="Diodes Incorporated" mpn="2N7002-7-F" lcsc="C85049" \
+    place nfet-2n7000 "Q2" designator="Q2" \
         note="Turns Q1 on when the remote switch output is high"
 
-    place resistor "R_GS" designator="R1" value="10kΩ" footprint="Resistor_SMD:R_0805_2012Metric" \
-        manufacturer="Yageo" mpn="RC0805FR-0710KL" lcsc="C84376" \
+    place resistor "R_GS" designator="R1" value="10kΩ" bom_value="10kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-10K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-10K" lcsc="C172967" \
         note="Q1 gate to source: holds Q1 off while Q2 is off"
-    place resistor "R_SER" designator="R2" value="10kΩ" footprint="Resistor_SMD:R_0805_2012Metric" \
-        manufacturer="Yageo" mpn="RC0805FR-0710KL" lcsc="C84376" \
+    place resistor "R_SER" designator="R2" value="10kΩ" bom_value="10kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-10K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-10K" lcsc="C172967" \
         note="Q1 gate to Q2 drain: sets VGS(Q1) = -VIN/2 with R_GS when Q2 is on"
-    place zener "D_Z" designator="D1" package="sod123" value="15V" \
-        manufacturer="onsemi" mpn="MMSZ5245BT1G" lcsc="C129730" \
-        note="15 V gate-source clamp, 500 mW, SOD-123; band (cathode) toward the source"
-    place capacitor "C_GS" designator="C1" value="100nF" footprint="Capacitor_SMD:C_0805_2012Metric" \
-        manufacturer="Yageo" mpn="CC0805KRX7R9BB104" lcsc="C49678" \
-        note="100 nF 50 V X7R 0805, Q1 gate to source: keeps Q1 off on battery insertion"
+    place zener-do35 "D_Z" designator="D1" value="15V" mpn="1N5245BTR" lcsc="C258183" \
+        note="15 V gate-source clamp, 500 mW, DO-35; band (cathode) to VIN, Q1's source"
+    place capacitor "C_GS" designator="C1" value="100nF" bom_value="100nF 50V X7R radial MLCC 4.0x2.6mm body 2.5mm leads | K104K15X7RF53L2 | Vishay" footprint="Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm" \
+        manufacturer="Vishay BCcomponents" mpn="K104K15X7RF53L2" lcsc="C1620173" \
+        note="100 nF 50 V X7R radial, 2.5 mm leads, Q1 gate to source: keeps Q1 off on battery insertion"
 
-    place resistor "R_SWS" designator="R3" value="100kΩ" footprint="Resistor_SMD:R_0805_2012Metric" \
-        manufacturer="Yageo" mpn="RC0805FR-07100KL" lcsc="C96346" \
+    place resistor "R_SWS" designator="R3" value="100kΩ" bom_value="100kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-100K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-100K" lcsc="C172965" \
         note="Switch output to Q2 gate"
-    place resistor "R_SWPD" designator="R4" value="100kΩ" footprint="Resistor_SMD:R_0805_2012Metric" \
-        manufacturer="Yageo" mpn="RC0805FR-07100KL" lcsc="C96346" \
+    place resistor "R_SWPD" designator="R4" value="100kΩ" bom_value="100kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-100K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-100K" lcsc="C172965" \
         note="Q2 gate pull-down: holds Q2 off while the switch is open"
-    place capacitor "C_SW" designator="C2" value="100nF" footprint="Capacitor_SMD:C_0805_2012Metric" \
-        manufacturer="Yageo" mpn="CC0805KRX7R9BB104" lcsc="C49678" \
-        note="100 nF 50 V X7R 0805, Q2 gate filter for the remote-switch lead"
+    place capacitor "C_SW" designator="C2" value="100nF" bom_value="100nF 50V X7R radial MLCC 4.0x2.6mm body 2.5mm leads | K104K15X7RF53L2 | Vishay" footprint="Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm" \
+        manufacturer="Vishay BCcomponents" mpn="K104K15X7RF53L2" lcsc="C1620173" \
+        note="100 nF 50 V X7R radial, 2.5 mm leads, Q2 gate filter for the remote-switch lead"
 
     circuit "J_IN.1" "Q1.S" "R_GS.a" "D_Z.K" "C_GS.a" "J_SW.1" name="VIN"
     set "Q1.S" net.voltage min="12V" max="25.2V"

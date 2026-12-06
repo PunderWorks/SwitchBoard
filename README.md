@@ -45,27 +45,34 @@ the same switch harness fits both boards.
 
 ## Bill of materials
 
-One board. Prices and stock checked 2026-12-06.
+One board, every part through-hole. Prices and stock checked 2026-12-06.
 
 | Qty | Ref | Part | Manufacturer | MPN | DigiKey | Mouser | LCSC |
 |---|---|---|---|---|---|---|---|
 | 2 | J1, J2 | Lever terminal block, 2-pole, 3.5 mm, horizontal entry, 24-16 AWG | WAGO | 2601-1102 | [2946-2601-1102-ND](https://www.digikey.com/en/products/detail/wago-corporation/2601-1102/17122694) | [1089-2601-1102](https://www.mouser.com/ProductDetail/WAGO/2601-1102) | C7509568 |
-| 1 | J3 | JST XH header, 3-pin, 2.5 mm, top entry, through-hole | JST | B3B-XH-A(LF)(SN) | [455-2248-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/B3B-XH-A/1651046) | [306-B3BXHALFSNP](https://www.mouser.com/ProductDetail/JST-Commercial/B3B-XH-ALFSN) | C144394 |
-| 1 | Q1 | P-channel MOSFET, -100 V, 10.1 mΩ, TO-220AB | Vishay Siliconix | SUP70101EL-GE3 | [SUP70101EL-GE3-ND](https://www.digikey.com/en/products/detail/vishay-siliconix/SUP70101EL-GE3/7622840) | [78-SUP70101EL-GE3](https://www.mouser.com/ProductDetail/Vishay-Semiconductors/SUP70101EL-GE3) | C5932059 |
-| 1 | Q2 | N-channel MOSFET, 60 V, SOT-23 | Diodes Inc. | 2N7002-7-F | [2N7002-FDICT-ND](https://www.digikey.com/en/products/detail/diodes-incorporated/2N7002-7-F/717681) | [621-2N7002-F](https://www.mouser.com/ProductDetail/Diodes-Incorporated/2N7002-7-F) | C85049 |
-| 1 | D1 | Zener diode, 15 V, 500 mW, SOD-123 | onsemi | MMSZ5245BT1G | [MMSZ5245BT1GOSCT-ND](https://www.digikey.com/en/products/detail/onsemi/MMSZ5245BT1G/919762) | [863-MMSZ5245BT1G](https://www.mouser.com/ProductDetail/onsemi/MMSZ5245BT1G) | C129730 |
-| 2 | R1, R2 | Resistor, 10 kΩ, 1 %, 0805 | Yageo | RC0805FR-0710KL | [311-10.0KCRCT-ND](https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535) | [603-RC0805FR-0710KL](https://www.mouser.com/ProductDetail/YAGEO/RC0805FR-0710KL) | C84376 |
-| 2 | R3, R4 | Resistor, 100 kΩ, 1 %, 0805 | Yageo | RC0805FR-07100KL | [311-100KCRCT-ND](https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100KL/727544) | [603-RC0805FR-07100KL](https://www.mouser.com/ProductDetail/YAGEO/RC0805FR-07100KL) | C96346 |
-| 2 | C1, C2 | Capacitor, 100 nF, 50 V, X7R, 0805 | Yageo | CC0805KRX7R9BB104 | [311-1140-1-ND](https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874) | [603-CC805KRX7R9BB104](https://www.mouser.com/ProductDetail/YAGEO/CC0805KRX7R9BB104) | C49678 |
+| 1 | J3 | JST XH header, 3-pin, 2.5 mm, top entry | JST | B3B-XH-A(LF)(SN) | [455-2248-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/B3B-XH-A/1651046) | [306-B3BXHALFSNP](https://www.mouser.com/ProductDetail/JST-Commercial/B3B-XH-ALFSN) | [C144394](https://www.lcsc.com/product-detail/C144394.html) |
+| 1 | Q1 | P-channel MOSFET, -100 V, 10.1 mΩ, TO-220AB | Vishay Siliconix | SUP70101EL-GE3 | [SUP70101EL-GE3-ND](https://www.digikey.com/en/products/detail/vishay-siliconix/SUP70101EL-GE3/7622840) | [78-SUP70101EL-GE3](https://www.mouser.com/ProductDetail/Vishay-Semiconductors/SUP70101EL-GE3) | [C5932059](https://www.lcsc.com/product-detail/C5932059.html) |
+| 1 | Q2 | N-channel MOSFET, 60 V, 200 mA, TO-92 | onsemi | 2N7000TA | [2N7000TACT-ND](https://www.digikey.com/en/products/detail/onsemi/2N7000TA/976605) | [512-2N7000TA](https://www.mouser.com/ProductDetail/onsemi/2N7000TA) | [C107290](https://www.lcsc.com/product-detail/C107290.html) |
+| 1 | D1 | Zener diode, 15 V, 500 mW, DO-35 | onsemi | 1N5245BTR | [1N5245BFSCT-ND](https://www.digikey.com/en/products/detail/onsemi/1N5245BTR/977605) | [78-1N5245B](https://www.mouser.com/ProductDetail/Vishay-Semiconductors/1N5245B-TR) (Vishay 1N5245B-TR, same part) | [C258183](https://www.lcsc.com/product-detail/C258183.html) |
+| 2 | R1, R2 | Resistor, 10 kΩ, 1 %, 1/4 W, metal film, axial (6.3 × 2.4 mm body) | Yageo | MFR-25FTE52-10K | [13-MFR-25FTE52-10KCT-ND](https://www.digikey.com/en/products/detail/yageo/MFR-25FTE52-10K/9139722) | [603-MFR-25FTE52-10K](https://www.mouser.com/ProductDetail/YAGEO/MFR-25FTE52-10K) | [C172967](https://www.lcsc.com/product-detail/C172967.html) |
+| 2 | R3, R4 | Resistor, 100 kΩ, 1 %, 1/4 W, metal film, axial (6.3 × 2.4 mm body) | Yageo | MFR-25FTE52-100K | [13-MFR-25FTE52-100KCT-ND](https://www.digikey.com/en/products/detail/yageo/MFR-25FTE52-100K/9139714) | [603-MFR-25FTE52-100K](https://www.mouser.com/ProductDetail/YAGEO/MFR-25FTE52-100K) | [C172965](https://www.lcsc.com/product-detail/C172965.html) |
+| 2 | C1, C2 | Capacitor, 100 nF, 50 V, X7R, radial MLCC, 2.5 mm lead spacing | Vishay BCcomponents | K104K15X7RF53L2 | [BC3324-ND](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF53L2/2820506) | [594-K104K15X7RF53L2](https://www.mouser.com/ProductDetail/Vishay-BC-Components/K104K15X7RF53L2) | [C1620173](https://www.lcsc.com/product-detail/C1620173.html) |
 
 Stock on 2026-12-06:
 
-- **DigiKey has everything in stock.** It's the one-stop order.
-- **Mouser** is out of the WAGO 2601-1102 (restock due 2026-12-11) and the B3B-XH-A (restock
-  2027-01-26), and has only 415 of the MMSZ5245BT1G.
-- The resistors, capacitors and 2N7002 cost cents; buy 10 of each as spares.
+- **DigiKey** has every part in stock (the JST header wasn't rechecked today, but it is a
+  staple there). It's the one-stop order.
+- **Mouser** has everything except the WAGO 2601-1102 (restock due 2026-12-11) and the B3B-XH-A
+  (restock 2027-01-26).
+- **LCSC** is out of the 100 kΩ MFR-25FTE52-100K and lists the WAGO only through JLCPCB; it has
+  just 500 of the 1N5245BTR and 820 of the 2N7000TA.
+- Any 1/4 W, 1 % metal-film resistor with a body no bigger than 6.3 × 2.5 mm fits R1-R4. Any
+  100 nF, 50 V X7R radial capacitor with 2.5 mm lead spacing fits C1 and C2.
+- The resistors, capacitors, zener and 2N7000 cost cents. Buy 10 of each as spares.
 
-Mating parts for the switch lead (not on the board): JST XHP-3 housing and SXH-001T-P0.6 crimp
+Not on the BOM: four M3 screws and standoffs for the mounting holes.
+
+Mating parts for the switch lead (not on the board): a JST XHP-3 housing and SXH-001T-P0.6 crimp
 contacts (22-28 AWG; JST XH datasheet), or a pre-crimped XH 3-pin lead.
 
 There is no fuse on the board. It is meant to sit behind a blade fuse, which protects the wiring
@@ -74,6 +81,21 @@ the MOSFET's body diode passes it straight to the load.
 
 The BOM above matches `stackup bom PCB/v1.x/switchboard/stackup/board.kdl --locked`; regenerate
 and compare it after any part change.
+
+## Board
+
+- 35.15 × 24.1 mm, two layers, four unplated M3 mounting holes 3.6 mm in from each corner.
+  Copper stays 3.5 mm clear of each hole's center, so a screw head or standoff can't short
+  anything.
+- Power goes in on the left (J1) and out on the right (J2). On both terminals +24 V is the
+  top pole and GND the bottom one.
+- VIN, VOUT and GND are copper pours on **both** layers. The bottom layer alone carries the full
+  current, so a board milled without plated holes (on a Makera, for example) works as long as
+  every part is soldered on the bottom. On a plated board from a fab such as JLCPCB, the top pours
+  share the current.
+- The small signal traces (gate drive and the switch input) are routed by hand.
+- The mounting holes are KiCad *board-only* footprints, so they stay off the BOM and a Stackup
+  sync leaves them alone.
 
 ## Repository layout
 

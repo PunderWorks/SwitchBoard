@@ -16,7 +16,7 @@ python3 scripts/spice/switchboard_sim.py --no-cgs   # without C_GS, to show what
 | `inrush` | Switch closed into 100, 470 and 1000 µF: peak current under Q1's 240 A IDM |
 
 Models are generic: a Level-1 PMOS fitted to the SUP70101EL's RDS(on) and capacitances, a Level-1
-NMOS for the 2N7002 (its
+NMOS for the 2N7000 (its
 square law overstates RDS(on) at low VGS, so the 12 V drop is pessimistic), a fitted 15 V zener,
 and a 30 mΩ + 1 µH battery and harness. Nothing models temperature or the real battery.
 

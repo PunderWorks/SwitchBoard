@@ -55,3 +55,52 @@ part jst-xh-3 {
         pad 3 3
     }
 }
+
+// onsemi 2N7000TA: N-channel 60 V small-signal MOSFET, TO-92, through-hole (TA = ammo pack).
+// Datasheet: onsemi "2N7000, 2N7002, NDS7002A" (../datasheets/2N7000.pdf).
+// - VDSS 60 V; VGSS ±20 V continuous, ±40 V non-repetitive (p. 2).
+// - VGS(th) 0.8-3.0 V at ID 1 mA; RDS(on) 5 Ω max at VGS 10 V, ID 500 mA (p. 2-3).
+// - TO-92 pinout: 1 source, 2 gate, 3 drain (p. 1). The footprint is the 2.54 mm wide-pitch TO-92,
+//   which is easier to solder and mill than 1.27 mm; bend the outer leads out to fit.
+part nfet-2n7000 {
+    symbol "Transistor_FET:2N7000"
+    reference Q
+    value "2N7000"
+    description "N-channel MOSFET, 60 V, 200 mA, TO-92, through-hole"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/nds7002a-d.pdf"
+    manufacturer onsemi
+
+    pin GATE input
+    pin SOURCE passive
+    pin DRAIN passive
+
+    package to92 footprint="Package_TO_SOT_THT:TO-92_Inline_Wide" {
+        order mpn="2N7000TA" lcsc=C107290
+        pad SOURCE 1
+        pad GATE 2
+        pad DRAIN 3
+    }
+}
+
+// onsemi 1N5245BTR: 15 V 500 mW zener, DO-35 axial glass (JEDEC DO-204AH), through-hole.
+// Datasheet: onsemi 1N5221B series (../datasheets/1N5245B.pdf).
+// - VZ 14.25 / 15.0 / 15.75 V min/typ/max at IZT 8.5 mA; IR 0.1 µA max at VR 11 V (p. 2).
+// - PD 500 mW (p. 1). Body 3.05-4.56 mm long; cathode marked by the band (p. 4).
+// Mounted standing, cathode lead up over the body (KiCad pad 1 = cathode).
+part zener-do35 {
+    symbol "Device:D_Zener"
+    reference D
+    description "Zener diode, DO-35 axial, through-hole"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/1n5221b-d.pdf"
+    manufacturer onsemi
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package do35 footprint="Diode_THT:D_DO-35_SOD27_P2.54mm_Vertical_CathodeUp" {
+        pad K 1
+        pad A 2
+    }
+}
