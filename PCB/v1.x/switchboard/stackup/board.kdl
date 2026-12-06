@@ -1,0 +1,97 @@
+// Switch Board: a high-side P-channel MOSFET switch for a 24 V FLEX battery, 10 A maximum.
+//
+// Power enters on J_IN, passes through Q1 and leaves on J_OUT. GND passes straight through.
+//
+// Remote switch (J_SW, JST XH 3-pin). The pinout is DroidPowerSense's J_SW pins 1-3, so the same
+// switch harness fits both boards:
+//   pin 1 BAT+  switch input, straight from VIN
+//   pin 2 SW    switch output: VIN when the switch is on
+//   pin 3 GND   lamp return for 3-terminal (+ / ACC / GND) lit switches
+// A plain switch goes across pins 1-2. A 3-terminal lit switch uses all three, and its lamp runs
+// from the battery, so it must be rated for 24 V. DroidPowerSense's pin 4 (+5 V for switches with
+// separate LED terminals) is left out on purpose: this board has no 5 V, and a 5 V LED moved
+// over from a DroidPowerSense harness would see 24 V on that pin.
+//
+// Supply: FLEX 24 V packs are 6S Li-ion: 25.2 V full, 21.6 V nominal. The design is checked from
+// 12 V to 25.2 V so a deeply discharged pack still switches cleanly.
+//
+// Control: SW high turns Q2 on through R_SWS / R_SWPD, which halve it: VGS(Q2) = 6 V at 12 V,
+// 12.6 V at 25.2 V, past the 2N7000's 3.0 V maximum threshold and under its ±20 V limit
+// (onsemi 2N7000 p. 2). R_SWPD holds Q2 off while the switch is open, and C_SW (with the 50 kΩ
+// of the divider, 5 ms) filters noise picked up on a long switch lead. Q2 pulls Q1's gate down
+// through R_SER.
+//
+// Gate drive: R_GS and R_SER halve VIN, so VGS(Q1) = -VIN/2: -12.6 V at 25.2 V, -6 V at 12 V,
+// past the -2.5 V worst-case VGS(th); RDS(on) is flat beyond about -5 V (SUP70101EL p. 4). D_Z
+// clamps VGS at 15 V (14.25 V min) against transients; at DC it never conducts.
+//
+// C_GS (100 nF) holds Q1's gate to its source while the battery is plugged in. Q1's Crss is about
+// 3 nF near VDS 0 V (SUP70101EL p. 3); without C_GS a 10 µs plug-in edge couples enough of that
+// into the gate to turn Q1 on and blip the output to 7-17 V (scripts/spice/switchboard_sim.py
+// --no-cgs). With it the gate moves under 0.8 V. It also slows Q1's edges, which keeps inrush into
+// a load capacitor down (130 A peak into 1000 µF, under the 240 A IDM).
+//
+// Timing (simulated): on 0.6-4.4 ms after the switch closes; off 7-28 ms after it opens, set by
+// C_SW discharging through R_SWPD. The output's own 90-10 % edge is 0.3-0.4 ms, so Q1 spends
+// little time in its linear region at turn-off.
+//
+// Current with the switch on: VIN / 20 kΩ through Q1's gate network (1.3 mA at 25.2 V) plus
+// VIN / 200 kΩ through Q2's divider, plus a lit switch's lamp. With it off: leakage only.
+//
+// Why high-side P-channel: the load's GND stays tied to the battery's GND whether the switch is
+// on or off, so anything that shares GND with it (signal cables, other boards across the slip
+// ring) never sees a floating ground.
+//
+// No fuse and no reverse-polarity protection: a blade fuse sits upstream, and the battery adapter
+// is assumed to be keyed. If the input is reversed, Q1's body diode passes it to the load. The
+// remote-switch lead carries battery voltage on pin 1, behind the same upstream fuse.
+//
+// The two unplated M3 mounting holes (H2, H3) are board-only footprints in the KiCad layout, as on
+// the PowerBoards boards, so they stay out of the purchasing BOM. Copper is kept clear of each.
+use "@stackup/connector/terminal-block"
+use "@stackup/passives"
+use "./parts.kdl"
+
+design switchboard {
+    place wago-2601-1102 "J_IN" designator="J1" value="WAGO 2601-1102" \
+        note="Power in from the battery: pin 1 +24 V, pin 2 GND"
+    place wago-2601-1102 "J_OUT" designator="J2" value="WAGO 2601-1102" \
+        note="Switched power out to the load: pin 2 +24 V, pin 1 GND (mirrored from J_IN so +24 V is the top pole on both sides)"
+    place jst-xh-3 "J_SW" designator="J3" \
+        note="Remote switch: 1 BAT+, 2 SW, 3 GND (DroidPowerSense J_SW pins 1-3)"
+
+    place sup70101el "Q1" designator="Q1"
+    place nfet-2n7000 "Q2" designator="Q2" \
+        note="Turns Q1 on when the remote switch output is high"
+
+    place resistor "R_GS" designator="R1" value="10kΩ" bom_value="10kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-10K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-10K" lcsc="C172967" \
+        note="Q1 gate to source: holds Q1 off while Q2 is off"
+    place resistor "R_SER" designator="R2" value="10kΩ" bom_value="10kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-10K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-10K" lcsc="C172967" \
+        note="Q1 gate to Q2 drain: sets VGS(Q1) = -VIN/2 with R_GS when Q2 is on"
+    place zener-do35 "D_Z" designator="D1" value="15V" mpn="1N5245BTR" lcsc="C258183" \
+        note="15 V gate-source clamp, 500 mW, DO-35; band (cathode) to VIN, Q1's source"
+    place capacitor "C_GS" designator="C1" value="100nF" bom_value="100nF 50V X7R radial MLCC 4.0x2.6mm body 2.5mm leads | K104K15X7RF53L2 | Vishay" footprint="Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm" \
+        manufacturer="Vishay BCcomponents" mpn="K104K15X7RF53L2" lcsc="C1620173" \
+        note="100 nF 50 V X7R radial, 2.5 mm leads, Q1 gate to source: keeps Q1 off on battery insertion"
+
+    place resistor "R_SWS" designator="R3" value="100kΩ" bom_value="100kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-100K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-100K" lcsc="C172965" \
+        note="Switch output to Q2 gate"
+    place resistor "R_SWPD" designator="R4" value="100kΩ" bom_value="100kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-100K | Yageo" footprint="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical" \
+        manufacturer="Yageo" mpn="MFR-25FTE52-100K" lcsc="C172965" \
+        note="Q2 gate pull-down: holds Q2 off while the switch is open"
+    place capacitor "C_SW" designator="C2" value="100nF" bom_value="100nF 50V X7R radial MLCC 4.0x2.6mm body 2.5mm leads | K104K15X7RF53L2 | Vishay" footprint="Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm" \
+        manufacturer="Vishay BCcomponents" mpn="K104K15X7RF53L2" lcsc="C1620173" \
+        note="100 nF 50 V X7R radial, 2.5 mm leads, Q2 gate filter for the remote-switch lead"
+
+    circuit "J_IN.1" "Q1.S" "R_GS.a" "D_Z.K" "C_GS.a" "J_SW.1" name="VIN"
+    set "Q1.S" net.voltage min="12V" max="25.2V"
+    circuit "Q1.D" "J_OUT.2" name="VOUT"
+    circuit "Q1.G" "R_GS.b" "D_Z.A" "C_GS.b" "R_SER.a" name="GATE"
+    circuit "R_SER.b" "Q2.DRAIN" name="GATE_PULL"
+    circuit "J_SW.2" "R_SWS.a" name="SW"
+    circuit "R_SWS.b" "Q2.GATE" "R_SWPD.a" "C_SW.a" name="SW_GATE"
+    circuit "J_IN.2" "J_OUT.1" "J_SW.3" "Q2.SOURCE" "R_SWPD.b" "C_SW.b" name="GND"
+}

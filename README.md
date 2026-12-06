@@ -10,25 +10,108 @@
 
 ## What it is
 
-Switch Board sits in a power line. Power comes in on one terminal block and goes out on another,
-through a MOSFET. A small, low-power switch wired to the JST connector turns the MOSFET on and off,
-so the switch never carries the load current itself.
+Switch Board sits in a power line from a FLEX 24 V battery. Power comes in on one terminal block
+and goes out on another, through a P-channel MOSFET on the positive side. A small, low-power switch
+wired to the JST connector turns the MOSFET on and off, so the switch never carries the load
+current itself. Lit switches work too.
 
-## What's on the board
+## Ratings
 
-- **Power in and power out:** WAGO through-hole terminal blocks.
-- **Switching:** a through-hole MOSFET.
-- **Control switch:** a JST connector for the low-power on/off switch.
-- **Two-layer PCB.**
+| | |
+|---|---|
+| Input | FLEX 24 V battery (6S Li-ion, 25.2 V full); works from 12 V up |
+| Current | 10 A maximum |
+| Voltage drop at 10 A | about 0.1 V (Q1 RDS(on) 10 mΩ max at 25 °C) |
+| Q1 heat at 10 A | about 1.6 W worst case, roughly 65 °C above ambient with no heatsink |
+| Off-state drain | under 1 µA with the switch open |
+| Switch lead current | about 1.4 mA at 25 V, plus a lit switch's lamp |
+
+## Remote switch (J3)
+
+J3 is a JST XH 3-pin header with the same pinout as pins 1-3 of DroidPowerSense's switch header, so
+the same switch harness fits both boards.
+
+| J3 pin | Signal | Plain switch | Lit switch, 3-terminal (+ / ACC / GND) |
+|---|---|---|---|
+| 1 | `BAT+` | one side | + |
+| 2 | `SW` | other side | ACC |
+| 3 | `GND` | — | GND |
+
+- `BAT+` is battery voltage, behind the upstream blade fuse. The switch lead carries only a couple of
+  milliamps plus the lamp, so 22-26 AWG is fine.
+- A lit switch's lamp runs from the battery: buy the **24 V** version.
+- There is no pin 4. DroidPowerSense's pin 4 is +5 V for switches with separate LED terminals; this
+  board has no 5 V supply, so those switches' LEDs aren't supported here.
+
+## Bill of materials
+
+One board, every part through-hole. Prices and stock checked 2026-12-06.
+
+| Qty | Ref | Part | Manufacturer | MPN | DigiKey | Mouser | LCSC |
+|---|---|---|---|---|---|---|---|
+| 2 | J1, J2 | Lever terminal block, 2-pole, 3.5 mm, horizontal entry, 24-16 AWG | WAGO | 2601-1102 | [2946-2601-1102-ND](https://www.digikey.com/en/products/detail/wago-corporation/2601-1102/17122694) | [1089-2601-1102](https://www.mouser.com/ProductDetail/WAGO/2601-1102) | C7509568 |
+| 1 | J3 | JST XH header, 3-pin, 2.5 mm, top entry | JST | B3B-XH-A(LF)(SN) | [455-2248-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/B3B-XH-A/1651046) | [306-B3BXHALFSNP](https://www.mouser.com/ProductDetail/JST-Commercial/B3B-XH-ALFSN) | [C144394](https://www.lcsc.com/product-detail/C144394.html) |
+| 1 | Q1 | P-channel MOSFET, -100 V, 10.1 mΩ, TO-220AB | Vishay Siliconix | SUP70101EL-GE3 | [SUP70101EL-GE3-ND](https://www.digikey.com/en/products/detail/vishay-siliconix/SUP70101EL-GE3/7622840) | [78-SUP70101EL-GE3](https://www.mouser.com/ProductDetail/Vishay-Semiconductors/SUP70101EL-GE3) | [C5932059](https://www.lcsc.com/product-detail/C5932059.html) |
+| 1 | Q2 | N-channel MOSFET, 60 V, 200 mA, TO-92 | onsemi | 2N7000TA | [2N7000TACT-ND](https://www.digikey.com/en/products/detail/onsemi/2N7000TA/976605) | [512-2N7000TA](https://www.mouser.com/ProductDetail/onsemi/2N7000TA) | [C107290](https://www.lcsc.com/product-detail/C107290.html) |
+| 1 | D1 | Zener diode, 15 V, 500 mW, DO-35 | onsemi | 1N5245BTR | [1N5245BFSCT-ND](https://www.digikey.com/en/products/detail/onsemi/1N5245BTR/977605) | [78-1N5245B](https://www.mouser.com/ProductDetail/Vishay-Semiconductors/1N5245B-TR) (Vishay 1N5245B-TR, same part) | [C258183](https://www.lcsc.com/product-detail/C258183.html) |
+| 2 | R1, R2 | Resistor, 10 kΩ, 1 %, 1/4 W, metal film, axial (6.3 × 2.4 mm body) | Yageo | MFR-25FTE52-10K | [13-MFR-25FTE52-10KCT-ND](https://www.digikey.com/en/products/detail/yageo/MFR-25FTE52-10K/9139722) | [603-MFR-25FTE52-10K](https://www.mouser.com/ProductDetail/YAGEO/MFR-25FTE52-10K) | [C172967](https://www.lcsc.com/product-detail/C172967.html) |
+| 2 | R3, R4 | Resistor, 100 kΩ, 1 %, 1/4 W, metal film, axial (6.3 × 2.4 mm body) | Yageo | MFR-25FTE52-100K | [13-MFR-25FTE52-100KCT-ND](https://www.digikey.com/en/products/detail/yageo/MFR-25FTE52-100K/9139714) | [603-MFR-25FTE52-100K](https://www.mouser.com/ProductDetail/YAGEO/MFR-25FTE52-100K) | [C172965](https://www.lcsc.com/product-detail/C172965.html) |
+| 2 | C1, C2 | Capacitor, 100 nF, 50 V, X7R, radial MLCC, 2.5 mm lead spacing | Vishay BCcomponents | K104K15X7RF53L2 | [BC3324-ND](https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF53L2/2820506) | [594-K104K15X7RF53L2](https://www.mouser.com/ProductDetail/Vishay-BC-Components/K104K15X7RF53L2) | [C1620173](https://www.lcsc.com/product-detail/C1620173.html) |
+
+Stock on 2026-12-06:
+
+- **DigiKey** has every part in stock (the JST header wasn't rechecked today, but it is a
+  staple there). It's the one-stop order.
+- **Mouser** has everything except the WAGO 2601-1102 (restock due 2026-12-11) and the B3B-XH-A
+  (restock 2027-01-26).
+- **LCSC** is out of the 100 kΩ MFR-25FTE52-100K and lists the WAGO only through JLCPCB; it has
+  just 500 of the 1N5245BTR and 820 of the 2N7000TA.
+- Any 1/4 W, 1 % metal-film resistor with a body no bigger than 6.3 × 2.5 mm fits R1-R4. Any
+  100 nF, 50 V X7R radial capacitor with 2.5 mm lead spacing fits C1 and C2.
+- The resistors, capacitors, zener and 2N7000 cost cents. Buy 10 of each as spares.
+
+Not on the BOM: two M3 screws and standoffs for the mounting holes.
+
+Mating parts for the switch lead (not on the board): a JST XHP-3 housing and SXH-001T-P0.6 crimp
+contacts (22-28 AWG; JST XH datasheet), or a pre-crimped XH 3-pin lead.
 
 There is no fuse on the board. It is meant to sit behind a blade fuse, which protects the wiring
-and the board.
+and the board. There is no reverse-polarity protection either: if the input is wired backwards,
+the MOSFET's body diode passes it straight to the load.
+
+The BOM above matches `stackup bom PCB/v1.x/switchboard/stackup/board.kdl --locked`; regenerate
+and compare it after any part change.
+
+## Board
+
+- 37.7 × 29.5 mm, two layers, two unplated M3 mounting holes on a diagonal (top left and bottom
+  right), 3.6 mm in from each edge. The bottom one sits under J2, in the GND copper. Copper stays 3.5 mm clear of each hole's center, so a screw head or standoff can't
+  short anything.
+- Power goes in on the left (J1) and out on the right (J2). On both terminals +24 V is the
+  top pole and GND the bottom one; + and − are marked on the top silkscreen, just above and
+  below each terminal at its wire entry.
+- **Everything routes on the bottom layer**, so a board milled without plated holes (on a Makera,
+  for example) works with no jumpers, as long as every part is soldered on the bottom:
+  - The 10 A path is three pours: VIN from J1+ down the left of Q1 to its source (bottom pin),
+    VOUT from Q1's drain (middle pin) across to J2+, and GND from J1− to J2− along the bottom
+    edge.
+  - The control parts sit in a strip along the top edge, outside that loop. Q1's gate is its top
+    pin, so it reaches them without crossing a pour; they take VIN from above J1 and GND from a
+    strip up the right edge.
+- The same pours are on the top layer too, so a plated board from a fab such as JLCPCB carries
+  the current on both layers.
+- The narrowest part of the power path is the VIN column beside Q1, about 3.5 mm wide over 4 mm.
+- The mounting holes are KiCad *board-only* footprints, so they stay off the BOM and a Stackup
+  sync leaves them alone.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| [`PCB/`](PCB) | Stackup circuit design and KiCad layout |
+| [`PCB/v1.x/switchboard/`](PCB/v1.x/switchboard) | Stackup circuit design (`stackup/`), KiCad layout, and datasheets |
+| [`PCB/libraries/`](PCB/libraries) | Footprints shared by every board version (the PunderWorks logo) |
+| [`scripts/spice/`](scripts/spice) | ngspice simulation of the switch |
+| [`scripts/make_logo_footprint.py`](scripts/make_logo_footprint.py) | Turns the logo PNG into its silkscreen footprint |
 
 ## Development
 
@@ -40,4 +123,7 @@ stackup check PCB/v1.x/switchboard/stackup/board.kdl
 
 # Export the purchasing BOM
 stackup bom PCB/v1.x/switchboard/stackup/board.kdl --locked -o switchboard-bom.csv
+
+# Simulate the switch (needs KiCad installed for its ngspice)
+python3 scripts/spice/switchboard_sim.py
 ```
