@@ -1,0 +1,27 @@
+{
+  "JST_XH": {
+    "fetched": "2026-11-05",
+    "file": "JST_XH.pdf",
+    "note": "copied from Amidala",
+    "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
+    "url": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+  },
+  "MMSZ5245B": {
+    "fetched": "2026-12-06",
+    "file": "MMSZ5245B.pdf",
+    "sha256": "f40fcde76d9bceaf3d0d12d5d1aa53a9a9b258f4e15ea29ed5d6370a62eb3d05",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mmsz5221bt1-d.pdf"
+  },
+  "SUP70101EL": {
+    "fetched": "2026-12-06",
+    "file": "SUP70101EL.pdf",
+    "sha256": "3b5da8d26ce651ee40c0acad1d33322836af150cedaaf935d5a56b81ea63c967",
+    "url": "https://www.vishay.com/docs/77632/sup70101el.pdf"
+  },
+  "WAGO_2601-1102": {
+    "fetched": "2026-10-14",
+    "file": "WAGO_2601-1102.pdf",
+    "sha256": "9bdf6401714144c973e9a8d20ab21f2a08ab5a1d36de1fa4dbe9ede7af6bfeac",
+    "url": "https://www1.futureelectronics.com/doc/WAGO/2601-1102.pdf"
+  }
+}

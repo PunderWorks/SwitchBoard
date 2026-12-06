@@ -1,0 +1,564 @@
+                                                                                                            SUP70101EL
+                 www.vishay.com
+                                                                                                            Vishay Siliconix
+                              P-Channel 100 V (D-S) 175 °C MOSFET
+                           TO-220AB
+                                                                      FEATURES
+                                                                      • TrenchFET® power MOSFET
+                                                                      • Package with low thermal resistance
+                                                                      • Maximum 175 ºC junction temperature
+                                                                      • Low RDS(on) minimizes power loss from conduction
+                                                                      • Compatible with logic-level gate driving
+                                                                      • 100 % Rg and UIS tested
+                                                 S                    • Material categorization: for definitions of compliance
+                                             D
+                              Top View   G                              please see www.vishay.com/doc?99912
+
+                                                                      APPLICATIONS                                     S
+ PRODUCT SUMMARY                                                      • Battery protection
+ VDS (V)                                             -100
+                                                                      • Motor drive control
+ RDS(on) max. () at VGS = -10 V                 0.0101                                                      G
+                                                                      • Load switch
+ RDS(on) max. () at VGS = -4.5 V                0.0150
+ Qg typ. (nC)                                        125
+ ID (A)                                              -120                                           P-Channel MOSFET
+ Configuration                                   Single                                                                D
+
+
+
+ ORDERING INFORMATION
+ Package                                                            TO-220AB
+ Lead (Pb)-free and halogen-free                                    SUP70101EL-GE3
+
+
+
+ ABSOLUTE MAXIMUM RATINGS (TC = 25 °C, unless otherwise noted)
+ PARAMETER                                                                     SYMBOL               LIMIT                  UNIT
+ Drain-source voltage                                                             VDS                -100
+                                                                                                                            V
+ Gate-source voltage                                                              VGS                ± 20
+ Continuous drain current d                                  TC = 25 °C                              -120
+                                                                                  ID
+ (TJ = 175 °C)                                              TC = 125 °C                              -78
+                                                                                                                            A
+ Pulsed drain current (100 μs)                                                    IDM                -240
+ Avalanche current                                                                IAS                -75
+                                                             L = 0.1 mH
+ Single pulse avalanche energy a                                                  EAS                281                   mJ
+                                                            TC   = 25 °C c                           375
+ Power dissipation                                                                PD                                        W
+                                                            TC = 125 °C b                            125
+ Operating junction and storage temperature range                               TJ, Tstg          -55 to +175               °C
+
+
+
+ THERMAL RESISTANCE RATINGS
+ PARAMETER                                                                     SYMBOL              TYPICAL                 UNIT
+ Junction-to-ambient                                        PCB mount b          RthJA                40
+                                                                                                                           °C/W
+ Junction-to-case                                                                RthJC                0.4
+Notes
+a. Duty cycle  1 %
+b. When mounted on 1" square PCB (FR4 material)
+c. See SOA curve for voltage derating
+d. Limited by package
+
+
+
+
+S17-0257-Rev. A, 20-Feb-17                                   1                               Document Number: 77632
+                              For technical questions, contact: pmostechsupport@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                    ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                                                      SUP70101EL
+                     www.vishay.com
+                                                                                                                                      Vishay Siliconix
+
+  SPECIFICATIONS (TJ = 25 °C, unless otherwise noted)
+  PARAMETER                                       SYMBOL                   TEST CONDITIONS                        MIN.          TYP.        MAX.          UNIT
+  Static
+  Drain-source breakdown voltage                     VDS                 VGS = 0 V, ID = -250 μA                   -100           -            -
+                                                                                                                                                            V
+  Gate threshold voltage                            VGS(th)              VDS = VGS, ID = -250 μA                   -1.5           -          -2.5
+  Gate-body leakage                                  IGSS                VDS = 0 V, VGS = ± 20 V                     -            -         ± 100          nA
+                                                                         VDS = -100 V, VGS = 0 V                     -            -           -1
+  Zero gate voltage drain current                    IDSS         VDS = -100 V, VGS = 0 V, TJ = 125 °C               -            -           -50          μA
+                                                                  VDS = -100 V, VGS = 0 V, TJ = 175 °C               -            -          -250
+  On-state drain current a                           ID(on)               VDS  -5 V, VGS = -10 V                  -120           -            -            A
+                                                                          VGS = -10 V, ID = -30 A                    -        0.0081        0.0101
+  Drain-source on-state resistance a               RDS(on)                                                                                                  
+                                                                         VGS = -4.5 V, ID = -20 A                    -        0.0114        0.0150
+  Forward transconductance a                          gfs                 VDS = -15 V, ID = -25 A                    -           60            -            S
+  Dynamic b
+  Input capacitance                                  Ciss                                                            -          7000           -
+  Output capacitance                                 Coss          VGS = 0 V, VDS = -50 V, f = 1 MHz                 -          2180           -           pF
+  Reverse transfer capacitance                       Crss                                                            -          170            -
+  Total gate charge c                                 Qg                                                             -          125          190
+  Gate-source charge c                               Qgs          VDS = -50 V, VGS = -10 V, ID = -110 A              -           29            -           nC
+  Gate-drain charge c                                Qgd                                                             -           30            -
+  Gate resistance                                     Rg                         f = 1 MHz                         1.3           6.5          13            
+  Turn-on delay time c                               td(on)                                                          -           20           30
+  Rise time c                                          tr               VDD = -50 V, RL = 0.71                      -           40           60
+                                                                                                                                                           ns
+  Turn-off delay time c                              td(off)       ID  -70 A, VGEN = -10 V, Rg = 1                 -          110          200
+  Fall time c                                          tf                                                            -           40           60
+  Drain-Source Body Diode Characteristics (TC = 25 °C b)
+  Continuous current                                   IS                                                            -            -          -110
+                                                                                                                                                            A
+  Pulsed current                                      ISM                                                            -            -          -240
+  Forward voltage a                                  VSD                   IF = -85 A, VGS = 0 V                     -           -1          -1.5           V
+  Reverse recovery time                                trr                                                           -          110          170           ns
+  Peak reverse recovery charge                     IRM(REC)            IF = -85 A, dI/dt = 100 A/μs                  -           -7           -11           A
+  Reverse recovery charge                             Qrr                                                            -          0.38         0.57          μC
+Notes
+a. Pulse test; pulse width  300 μs, duty cycle  2 %
+b. Guaranteed by design, not subject to production testing
+c. Independent of operating temperature
+
+
+
+Stresses beyond those listed under “Absolute Maximum Ratings” may cause permanent damage to the device. These are stress ratings only, and functional operation
+of the device at these or any other conditions beyond those indicated in the operational sections of the specifications is not implied. Exposure to absolute maximum
+rating conditions for extended periods may affect device reliability.
+
+
+
+
+S17-0257-Rev. A, 20-Feb-17                                     2                               Document Number: 77632
+                                For technical questions, contact: pmostechsupport@vishay.com
+       THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                      ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                                                                                                                                                            SUP70101EL
+                                                                      www.vishay.com
+                                                                                                                                                                                                                                            Vishay Siliconix
+TYPICAL CHARACTERISTICS (TA = 25 °C, unless otherwise noted)
+
+                                                160                                                                                                                                   120
+                                                                      VGS = 10 V thru 5 V
+
+                                                128                                                                                                                                          96
+
+
+
+
+                 ID - Drain Current (A)
+                                                                                                                                                    ID - Drain Current (A)
+                                                     96                                                                                                                                      72
+
+
+                                                                                                   VGS = 4 V
+                                                                                                                                                                                             48        TC = 25 °C
+                                                     64
+
+
+
+                                                     32                                                                                                                                      24
+                                                                                                                                                                                                      TC = 125 °C
+                                                                                                       VGS = 3 V
+                                                                                                                                                                                                                                 TC = - 55 °C
+                                                      0                                                                                                                                       0
+                                                           0          3          6          9         12             15                                                                           0              2          4         6          8            10
+                                                                       VDS - Drain-to-Source Voltage (V)                                                                                                          VGS - Gate-to-Source Voltage (V)
+
+                                                                           Output Characteristics                                                                                                                 Transfer Characteristics
+
+
+
+                                                     100                                                                                                          0.030
+
+                                                                                                       TC = - 55 °C
+                                                     80                        TC = 25 °C                                                                         0.024
+
+
+
+
+                        gfs - Transconductance (S)                                                                         RDS(on) - On-Resistance (Ω)
+                                                     60                                                                                                           0.018
+                                                                                                                                                                                                                                      VGS = 4.5 V
+                                                                                                       TC = 125 °C
+                                                     40                                                                                                           0.012
+                                                                                                                                                                                                                                                 VGS = 10 V
+
+                                                     20                                                                                                           0.006
+
+
+
+                                                      0                                                                                                           0.000
+                                                           0           7          14         21          28           35                                                                          0         20         40        60         80       100      120
+                                                                              ID - Drain Current (A)                                                                                                                   ID - Drain Current (A)
+
+                                                                            Transconductance                                                                                                               On-Resistance vs. Drain Current
+
+
+
+               12 000                                                                                                                                                                        10
+
+
+                                                                                                                                                                                                           ID = 70 A
+
+
+
+
+                                                                                                                                                          VGS - Gate-to-Source Voltage (V)
+                                  9600                                                                                                                                                        8
+                                                                                                                                                                                                           VDS = 50 V
+
+
+
+
+ C - Capacitance (pF)
+                                  7200                                               Ciss                                                                                                     6
+
+
+
+                                  4800                                                                                                                                                        4
+                                                                              Coss
+
+                                  2400                                                                                                                                                        2
+                                                               Crss
+
+                                                      0                                                                                                                                       0
+                                                           0          20         40          60         80           100                                                                          0           30            60         90           120       150
+                                                                       VDS - Drain-to-Source Voltage (V)                                                                                                            Qg - Total Gate Charge (nC)
+
+                                                                                Capacitance                                                                                                                              Gate Charge
+
+
+S17-0257-Rev. A, 20-Feb-17                                                                                   3                               Document Number: 77632
+                                                                              For technical questions, contact: pmostechsupport@vishay.com
+                                                     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                                                                    ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                                                                                                                                                                                      SUP70101EL
+                                                                     www.vishay.com
+                                                                                                                                                                                                                                                                      Vishay Siliconix
+TYPICAL CHARACTERISTICS (TA = 25 °C, unless otherwise noted)
+
+                                                    2.1                                                                                                                                                            100
+
+                                                               ID = 30 A                                         VGS = 10 V
+
+
+
+
+             RDS(on) - On-Resistance (Normalized)
+                                                    1.8                                                                                                                                                             10
+                                                                                                                                                                                                                                        TJ = 150 °C
+
+
+
+
+                                                                                                                                                                                         IS - Source Current (A)
+                                                    1.5                                                                                                                                                              1
+
+                                                                                                                                      VGS = 4.5 V
+
+                                                    1.2                                                                                                                                                             0.1                                           TJ = 25 °C
+
+
+
+                                                    0.9                                                                                                                                                            0.01
+
+
+
+                                                    0.6                                                                                                                                                  0.001
+                                                       - 50 - 25       0       25    50    75    100                                   125   150     175                                                      0.0                 0.2        0.4           0.6        0.8       1.0        1.2
+                                                                           TJ - Junction Temperature (°C)                                                                                                                               VSD - Source-to-Drain Voltage (V)
+
+                                                              On-Resistance vs. Junction Temperature                                                                                                                          Source Drain Diode Forward Voltage
+
+
+
+                                               0.10                                                                                                                                                                1.2
+
+
+                                                                                                                                                                                                                   0.9
+                                               0.08
+                                                                                                                                                                                                                                                                      ID = 250 μA
+
+
+
+
+  RDS(on) - On-Resistance (Ω)
+                                                                                                                                                                                 VGS(th) Variance (V)
+                                                                                                                                                                                                                   0.6
+                                               0.06
+                                                                                                                                                                                                                                                                               ID = 5 mA
+                                                                                                                                                                                                                   0.3
+
+                                               0.04
+                                                                                                                                                                                                                   0.0
+
+                                               0.02                                         TJ = 150 °C
+                                                                                                                                                                                                           - 0.3
+
+                                                                             TJ = 25 °C
+                                               0.00                                                                                                                                                        - 0.6
+                                                          0           2          4         6          8                                              10                                                                  - 50 - 25      0    25       50         75   100   125     150    175
+                                                                       VGS - Gate-to-Source Voltage (V)                                                                                                                                      TJ - Temperature (°C)
+
+                                                          On-Resistance vs. Gate-to-Source Voltage                                                                                                                                          Threshold Voltage
+
+
+
+                                                                                                                                     - 110
+
+                                                                                                                                                     ID = 10 mA
+
+
+
+
+                                                                                                 VDS - Drain-to-Source Voltage (V)
+                                                                                                                                     - 114
+
+
+
+                                                                                                                                     - 118
+
+
+
+                                                                                                                                     - 122
+
+
+
+                                                                                                                                     - 126
+
+
+
+                                                                                                                                     - 130
+                                                                                                                                         - 50 - 25     0       25    50    75   100                                 125     150   175
+                                                                                                                                                          TJ - Junction Temperature (°C)
+
+                                                                                                                                      Drain Source Breakdown vs. Junction Temperature
+
+
+S17-0257-Rev. A, 20-Feb-17                                                                                  4                               Document Number: 77632
+                                                                             For technical questions, contact: pmostechsupport@vishay.com
+                                                    THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                                                                   ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                                                                                           SUP70101EL
+                                            www.vishay.com
+                                                                                                                                                                           Vishay Siliconix
+THERMAL RATINGS (TA = 25 °C, unless otherwise noted)
+
+                                                                                    1000
+
+
+
+                                                                                     100                                                              100 μs
+
+
+
+
+                                                           ID - Drain Current (A)
+                                                                                               IDM Limited
+                                                                                                                                                      1 ms
+                                                                                      10                                     ID Limited
+                                                                                                                                                      10 ms
+                                                                                                                                                      100 ms, 1 s,
+                                                                                                       Limited by RDS(on)*                            10 s, DC
+                                                                                       1
+
+
+
+                                                                                               TC = 25 °C                           BVDSS Limited
+                                                                                     0.1
+                                                                                               Single Pulse
+
+
+                                                                                    0.01
+                                                                                        0.01            0.1            1                  10        100
+                                                                                                      VDS - Drain-to-Source Voltage (V)
+                                                                                              * VGS > minimum VGS at which RDS(on) is specified
+
+                                                                                                             Safe Operating Area
+
+
+                                       1
+
+
+
+
+    Normalized Effective Transient
+                                      0.1
+
+
+
+
+                                     0.01
+
+
+
+
+        Thermal Impedance        0.001
+
+
+
+
+                          0.0001
+                               10-4                10-3                                10-2                   10-1                  1                10              100        1000
+
+                                                                                                       Square Wave Pulse Duration (s)
+                                                          Normalized Thermal Transient Impedance, Junction-to-Ambient
+
+
+
+
+S17-0257-Rev. A, 20-Feb-17                                     5                               Document Number: 77632
+                                For technical questions, contact: pmostechsupport@vishay.com
+       THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                      ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                                                    SUP70101EL
+                                                      www.vishay.com
+                                                                                                                                    Vishay Siliconix
+THERMAL RATINGS (TA = 25 °C, unless otherwise noted)
+
+                                         1
+                                                  Duty Cycle = 0.5
+
+
+
+
+      Normalized Effective Transient
+                                                0.2
+
+
+
+                                                                   0.1
+                                        0.1                 0.05
+
+
+
+           Thermal Impedance
+                                                         0.02
+                                                       Single Pulse
+
+
+
+
+                                       0.01
+                                              10 -4                         10-3                       10-2                  10-1               1
+                                                                                          Square Wave Pulse Duration (s)
+
+                                                                         Normalized Thermal Transient Impedance, Junction-to-Case
+
+Note
+• The characteristics shown in the two graphs
+  - Normalized Transient Thermal Impedance Junction to Ambient (25 °C)
+  - Normalized Transient Thermal Impedance Junction to Case (25 °C)
+  are given for general guidelines only to enable the user to get a “ball park” indication of part capabilities. The data are extracted from single
+  pulse transient thermal impedance characteristics which are developed from empirical measurements. The latter is valid for the part
+  mounted on printed circuit board - FR4, size 1" x 1" x 0.062", double sided with 2 oz. copper, 100 % on both sides. The part capabilities
+  can widely vary depending on actual application parameters and operating conditions.
+
+
+
+
+Vishay Siliconix maintains worldwide manufacturing capability. Products may be manufactured at one of several qualified locations. Reliability data for Silicon
+Technology and Package Reliability represent a composite of all qualified locations. For related documents such as package/tape drawings, part marking, and
+reliability data, see www.vishay.com/ppg?77632.
+
+S17-0257-Rev. A, 20-Feb-17                                     6                               Document Number: 77632
+                                For technical questions, contact: pmostechsupport@vishay.com
+       THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                      ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                       Package Information
+                    www.vishay.com
+                                                                                                       Vishay Siliconix
+                                                               TO-220AB
+                                                        A                           MILLIMETERS              INCHES
+                         E
+                                                            F          DIM.       MIN.        MAX.       MIN.       MAX.
+                                                                         A         4.25        4.65      0.167      0.183
+                                               ØP                        b         0.69        1.01      0.027      0.040
+             Q
+                                                                        b(1)       1.20        1.73      0.047      0.068
+      H(1)                                                               c         0.36        0.61      0.014      0.024
+                                                                         D        14.85       15.49      0.585      0.610
+                                                                        D2        12.19       12.70      0.480      0.500
+  D
+                                                                         E        10.04       10.51      0.395      0.414
+                                                                         e         2.41        2.67      0.095      0.105
+                                                                        e(1)       4.88        5.28      0.192      0.208
+                                                                         F         1.14        1.40      0.045      0.055
+                     1    2         3
+                                                                       H(1)        6.09        6.48      0.240      0.255
+                                                                        J(1)       2.41        2.92      0.095      0.115
+             L(1)                                                        L        13.35       14.02      0.526      0.552
+                                        M*                              L(1)       3.32        3.82      0.131      0.150
+                                                                        ØP         3.54        3.94      0.139      0.155
+                                        b(1)
+  L                                                                      Q         2.60        3.00      0.102      0.118
+                                                                     ECN: T14-0413-Rev. P, 16-Jun-14
+                                                                     DWG: 5471
+                                                                    Note
+                                                                    * M = 1.32 mm to 1.62 mm (dimension including protrusion)
+                                                    C               Heatsink hole for HVM
+                                        b
+                                e
+                                                        J(1)
+                         e(1)
+
+
+
+
+                                                D2
+
+
+
+
+Revison: 16-Jun-14                                            1                               Document Number: 71195
+                                     For technical questions, contact: hvm@vishay.com
+      THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                     ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                       Legal Disclaimer Notice
+                 www.vishay.com
+                                                                                                                             Vishay
+                                                         Disclaimer
+
+ALL PRODUCT, PRODUCT SPECIFICATIONS AND DATA ARE SUBJECT TO CHANGE WITHOUT NOTICE TO IMPROVE
+RELIABILITY, FUNCTION OR DESIGN OR OTHERWISE.
+
+Vishay Intertechnology, Inc., its affiliates, agents, and employees, and all persons acting on its or their behalf (collectively,
+“Vishay”), disclaim any and all liability for any errors, inaccuracies or incompleteness contained in any datasheet or in any other
+disclosure relating to any product.
+
+Vishay makes no warranty, representation or guarantee regarding the suitability of the products for any particular purpose or
+the continuing production of any product. To the maximum extent permitted by applicable law, Vishay disclaims (i) any and all
+liability arising out of the application or use of any product, (ii) any and all liability, including without limitation special,
+consequential or incidental damages, and (iii) any and all implied warranties, including warranties of fitness for particular
+purpose, non-infringement and merchantability.
+
+Statements regarding the suitability of products for certain types of applications are based on Vishay's knowledge of typical
+requirements that are often placed on Vishay products in generic applications. Such statements are not binding statements
+about the suitability of products for a particular application. It is the customer's responsibility to validate that a particular product
+with the properties described in the product specification is suitable for use in a particular application. Parameters provided in
+datasheets and / or specifications may vary in different applications and performance may vary over time. All operating
+parameters, including typical parameters, must be validated for each customer application by the customer's technical experts.
+Product specifications do not expand or otherwise modify Vishay's terms and conditions of purchase, including but not limited
+to the warranty expressed therein.
+
+Hyperlinks included in this datasheet may direct users to third-party websites. These links are provided as a convenience and
+for informational purposes only. Inclusion of these hyperlinks does not constitute an endorsement or an approval by Vishay of
+any of the products, services or opinions of the corporation, organization or individual associated with the third-party website.
+Vishay disclaims any and all liability and bears no responsibility for the accuracy, legality or content of the third-party website
+or for that of subsequent links.
+
+Vishay products are not designed for use in life-saving or life-sustaining applications or any application in which the failure of
+the Vishay product could result in personal injury or death unless specifically qualified in writing by Vishay. Customers using or
+selling Vishay products not expressly indicated for use in such applications do so at their own risk. Please contact authorized
+Vishay personnel to obtain written terms and conditions regarding products designed for such applications.
+
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted by this document or by
+any conduct of Vishay. Product names and markings noted herein may be trademarks of their respective owners.
+
+
+
+
+© 2026 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED
+
+Revision: 01-Jan-2026                                              1                                           Document Number: 91000
+
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                    ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+

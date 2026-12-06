@@ -5,13 +5,15 @@ switch can turn that power on and off. There is no firmware and no microcontroll
 
 ## Design constraints
 
-- **Pass-through power, switched by a MOSFET.** Power in and power out are on WAGO through-hole
-  terminal blocks. The MOSFET is through-hole. The low-power control switch connects through a
-  JST connector.
-- **No fuse on the board.** A blade fuse sits upstream of this board. Size traces, copper and the
-  MOSFET for that fuse's rating (the most current the board can see before the fuse blows), not
-  for the nominal load.
-- **Two layers.** Keep the board two-layer; use copper pours on both sides for the power path.
+- **Supply:** a FLEX 24 V battery, a 6S Li-ion pack (25.2 V full, 21.6 V nominal). The design is
+  checked from 12 V to 25.2 V.
+- **Current:** 10 A maximum, the rating of the slip ring downstream.
+- **High-side P-channel switch.** Power in and power out are on WAGO 2601-1102 through-hole
+  terminal blocks, through a Vishay SUP70101EL (TO-220). GND passes straight through, so the
+  load's ground never floats. A low-power switch on a JST XH 2-pin header (the same XH family as
+  Amidala v2) pulls the gate low to turn the output on.
+- **No fuse on the board.** A blade fuse sits upstream and is sized for the wiring.
+- **Two layers.** Use copper pours on both sides for the 10 A path.
 - Keep it simple. Don't add parts that the job doesn't need.
 
 ## Hardware design
@@ -25,6 +27,10 @@ Hardware work (circuit, parts, Stackup KDL, KiCad layout, BOM, fab orders) follo
 - Parts come from the Stackup library pinned in `manifest.kdl` (`stackup-eda/library`). A part
   that isn't specific to Switch Board belongs there, not in the board's `parts.kdl`.
 - Prefer common parts (several makers, broadly stocked, one package per name).
+- Manufacturer datasheets for every part are in `PCB/v1.x/switchboard/datasheets/`, with their
+  source URL and hash in `manifest.json`.
+- `scripts/spice/switchboard_sim.py` simulates the switch (insertion, on, off, inrush). Its netlist
+  mirrors `board.kdl` by hand: rerun it, and update it, whenever a value or the topology changes.
 
 ## Purchasing BOM
 

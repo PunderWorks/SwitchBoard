@@ -1,0 +1,54 @@
+// Switch Board parts not in the @stackup library. Datasheets are in ../datasheets/.
+
+// Vishay SUP70101EL-GE3: P-channel 100 V TrenchFET power MOSFET, TO-220AB, through-hole.
+// Datasheet: Vishay document 77632, S17-0257 Rev. A, 20-Feb-17 (../datasheets/SUP70101EL.pdf).
+// - VDS -100 V; VGS ±20 V absolute maximum (p. 1, absolute maximum ratings).
+// - ID -120 A continuous (package limited) at TC 25 °C; IDM -240 A for 100 µs (p. 1).
+// - RDS(on) max 10.1 mΩ at VGS -10 V, ID -30 A; 15.0 mΩ at VGS -4.5 V, ID -20 A (p. 2).
+// - VGS(th) -1.5 to -2.5 V at ID -250 µA (p. 2).
+// - Ciss 7000 pF typ; Qg 125 nC typ at VGS -10 V, Qgs 29 nC, Qgd 30 nC (p. 2).
+// - RthJA 40 °C/W typ mounted on a 1" square FR4 PCB; RthJC 0.4 °C/W (p. 1).
+// - RDS(on) at TJ 100 °C is about 1.45x its 25 °C value (p. 4, On-Resistance vs. Junction
+//   Temperature; read from the curve).
+// - Pinout, front view with leads down: G, D, S left to right; the tab is the drain (p. 1 drawing).
+//   That is pins 1, 2, 3 of KiCad's TO-220-3 footprints.
+part sup70101el {
+    symbol "Device:Q_PMOS_GDS"
+    reference Q
+    value "SUP70101EL"
+    description "P-channel MOSFET, -100 V, -120 A, 10.1 mΩ at VGS -10 V, TO-220AB, through-hole"
+    datasheet "https://www.vishay.com/docs/77632/sup70101el.pdf"
+    manufacturer "Vishay Siliconix"
+
+    pin G input
+    pin D passive
+    pin S passive
+
+    package to220 footprint="Package_TO_SOT_THT:TO-220-3_Vertical" {
+        order mpn="SUP70101EL-GE3" lcsc=C5932059
+        pad G 1
+        pad D 2
+        pad S 3
+    }
+}
+
+// JST XH 2.50 mm two-position top-entry through-hole header, B2B-XH-A(LF)(SN). The same XH family
+// as Amidala v2 and the other PunderWorks boards. Current rating 3 A AC/DC (AWG #22), voltage
+// rating 250 V AC/DC (../datasheets/JST_XH.pdf, p. 1); pin 1 is marked on the housing.
+part jst-xh-2 {
+    symbol "Connector_Generic:Conn_01x02"
+    reference J
+    value "JST XH 2-pin"
+    description "JST XH 2.50 mm two-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+
+    pin 1 passive
+    pin 2 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" {
+        order mpn="B2B-XH-A(LF)(SN)" lcsc=C158012
+        pad 1 1
+        pad 2 2
+    }
+}
