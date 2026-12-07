@@ -4,7 +4,7 @@
 #   scripts/export_production.sh                    # the JLCPCB board (switchboard-jlc)
 #   scripts/export_production.sh switchboard-jlc    # the same, named
 #
-# Writes, under PCB/v1.x/<board>/production/:
+# Writes, under PCB/v1.x/production/:
 #   bom/<board>-bom.csv         purchasing BOM (stackup bom --locked)
 #   gerbers/                    Gerbers (Protel extensions, X2), PTH/NPTH Excellon drills, drill maps, job file
 #   placement/<board>-pos.csv   placement file, mm, both sides, DNP excluded
@@ -37,7 +37,7 @@ toolkit_dir() {
 }
 
 for b in "${boards[@]}"; do
-    dir="PCB/v1.x/$b"
+    dir="PCB/v1.x"
     pcb="$dir/$b.kicad_pcb"
     out="$dir/production"
     [ -f "$pcb" ] || { echo "no board at $pcb" >&2; exit 1; }

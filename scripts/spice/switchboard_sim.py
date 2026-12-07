@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""SPICE checks for the Switch Board high-side P-channel switch (PCB/v1.x/switchboard/stackup/board.kdl).
+"""SPICE checks for the Switch Board high-side P-channel switch (PCB/v1.x/stackup/board.kdl).
 
 The circuit: VIN on Q1's source; R_GS, D_Z (15 V) and C_GS (100 nF) from gate to source; R_SER from
 Q1's gate to Q2's drain. The remote switch connects VIN (J3.1) to SW (J3.2); R_SWS / R_SWPD halve SW
-onto Q2's gate, filtered by C_SW. Q1's drain feeds the load.
+onto Q2's gate, filtered by C_SW. Q1's drain feeds the load and U_LED (7805), whose input
+capacitor C_IN sits on VOUT; U_LED and the switch LED are modeled as a resistor drawing about
+30 mA at 25 V.
 
     python3 scripts/spice/switchboard_sim.py                   # every scenario, exit 1 on failure
     python3 scripts/spice/switchboard_sim.py --scenario insert
@@ -26,7 +28,10 @@ from ngspice_harness import NgSpice, first_above, report, value_at
 from spice_lib import corners, peak, press, pwl, ramp, run_matrix, switch_model
 
 # ---- Component values (keep in sync with board.kdl) ---------------------------------------------
-VALUES = dict(R_GS="10k", R_SER="10k", C_GS="100n", R_SWS="100k", R_SWPD="100k", C_SW="100n")
+VALUES = dict(R_GS="10k", R_SER="10k", C_GS="100n", R_SWS="100k", R_SWPD="100k", C_SW="100n", C_IN="470n")
+# U_LED (MC7805C) quiescent current 6.5 mA max (MC7800 p. 1, p. 3) plus up to 24 mA into the LED.
+# A resistor stands in for it: 25.2 V / 820 Ω = 31 mA. Nothing here depends on its exact shape.
+R_LED_LOAD = "820"
 
 # ---- Limits, with their datasheet source --------------------------------------------------------
 # SUP70101EL (Vishay 77632 Rev. A): VGS(th) -1.5 to -2.5 V (p. 2); VGS abs max ±20 V (p. 1);
@@ -84,6 +89,8 @@ Rsws sw ng {v['R_SWS']}
 Rswpd ng 0 {v['R_SWPD']}
 Csw ng 0 {v['C_SW']}
 Vswc swc 0 {switch}
+Cin vout 0 {v['C_IN']}
+Rledload vout 0 {R_LED_LOAD}
 Rsense vout vload 1m
 Rload vload 0 {rl}
 {cl}

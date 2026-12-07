@@ -1,7 +1,7 @@
 # Shared KiCad libraries
 
 Footprints (`*.pretty/`) and artwork used by every Switch Board version. Each board's
-`fp-lib-table` points here with `${KIPRJMOD}/../../libraries/...`, so the paths work on any
+`fp-lib-table` points here with `${KIPRJMOD}/../libraries/...`, so the paths work on any
 machine that has the repo.
 
 - `logos/PunderWorks-black.png` is the PunderWorks logo (from the org's `.github` assets).

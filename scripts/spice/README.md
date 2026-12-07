@@ -1,6 +1,6 @@
 # SPICE checks
 
-`switchboard_sim.py` simulates the high-side switch and its remote-switch input in `PCB/v1.x/switchboard/stackup/board.kdl` with
+`switchboard_sim.py` simulates the high-side switch and its remote-switch input in `PCB/v1.x/stackup/board.kdl` with
 KiCad's bundled ngspice (no Python packages needed).
 
 ```bash
@@ -18,7 +18,8 @@ python3 scripts/spice/switchboard_sim.py --no-cgs   # without C_GS, to show what
 Models are generic: a Level-1 PMOS fitted to the SUP70101EL's RDS(on) and capacitances, a Level-1
 NMOS for the 2N7000 (its
 square law overstates RDS(on) at low VGS, so the 12 V drop is pessimistic), a fitted 15 V zener,
-and a 30 mΩ + 1 µH battery and harness. Nothing models temperature or the real battery.
+and a 30 mΩ + 1 µH battery and harness. The 7805 and switch LED on VOUT are an 820 Ω resistor (about
+30 mA at 25 V) beside C_IN. Nothing models temperature or the real battery.
 
 Keeping it in sync: the netlist mirrors `board.kdl` by hand. Update `VALUES` and `netlist()` when
 those values or that topology change.

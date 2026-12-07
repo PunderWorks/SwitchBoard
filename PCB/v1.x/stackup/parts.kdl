@@ -1,0 +1,163 @@
+// Switch Board parts not in the @stackup library. Datasheets are in ../datasheets/.
+
+// Vishay SUP70101EL-GE3: P-channel 100 V TrenchFET power MOSFET, TO-220AB, through-hole.
+// Datasheet: Vishay document 77632, S17-0257 Rev. A, 20-Feb-17 (../datasheets/SUP70101EL.pdf).
+// - VDS -100 V; VGS ±20 V absolute maximum (p. 1, absolute maximum ratings).
+// - ID -120 A continuous (package limited) at TC 25 °C; IDM -240 A for 100 µs (p. 1).
+// - RDS(on) max 10.1 mΩ at VGS -10 V, ID -30 A; 15.0 mΩ at VGS -4.5 V, ID -20 A (p. 2).
+// - VGS(th) -1.5 to -2.5 V at ID -250 µA (p. 2).
+// - Ciss 7000 pF typ; Qg 125 nC typ at VGS -10 V, Qgs 29 nC, Qgd 30 nC (p. 2).
+// - RthJA 40 °C/W typ mounted on a 1" square FR4 PCB; RthJC 0.4 °C/W (p. 1).
+// - RDS(on) at TJ 100 °C is about 1.45x its 25 °C value (p. 4, On-Resistance vs. Junction
+//   Temperature; read from the curve).
+// - Pinout, front view with leads down: G, D, S left to right; the tab is the drain (p. 1 drawing).
+//   That is pins 1, 2, 3 of KiCad's TO-220-3 footprints.
+part sup70101el {
+    symbol "Device:Q_PMOS_GDS"
+    reference Q
+    value "SUP70101EL"
+    description "P-channel MOSFET, -100 V, -120 A, 10.1 mΩ at VGS -10 V, TO-220AB, through-hole"
+    datasheet "https://www.vishay.com/docs/77632/sup70101el.pdf"
+    manufacturer "Vishay Siliconix"
+
+    pin G input
+    pin D passive
+    pin S passive
+
+    package to220 footprint="Package_TO_SOT_THT:TO-220-3_Vertical" {
+        order mpn="SUP70101EL-GE3" lcsc=C5932059
+        pad G 1
+        pad D 2
+        pad S 3
+    }
+}
+
+// JST XH 2.50 mm three-position top-entry through-hole header, B3B-XH-A(LF)(SN). The same XH family
+// and part definition as Amidala v2 and the other PunderWorks boards. Current rating 3 A AC/DC
+// (AWG #22), voltage rating 250 V AC/DC (../datasheets/JST_XH.pdf, p. 1); pin 1 is marked on the
+// housing.
+part jst-xh-3 {
+    symbol "Connector_Generic:Conn_01x03"
+    reference J
+    value "JST XH 3-pin"
+    description "JST XH 2.50 mm three-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" {
+        order mpn="B3B-XH-A(LF)(SN)" lcsc=C144394
+        pad 1 1
+        pad 2 2
+        pad 3 3
+    }
+}
+
+// onsemi 2N7000TA: N-channel 60 V small-signal MOSFET, TO-92, through-hole (TA = ammo pack).
+// Datasheet: onsemi "2N7000, 2N7002, NDS7002A" (../datasheets/2N7000.pdf).
+// - VDSS 60 V; VGSS ±20 V continuous, ±40 V non-repetitive (p. 2).
+// - VGS(th) 0.8-3.0 V at ID 1 mA; RDS(on) 5 Ω max at VGS 10 V, ID 500 mA (p. 2-3).
+// - TO-92 pinout: 1 source, 2 gate, 3 drain (p. 1). The footprint is the 2.54 mm wide-pitch TO-92,
+//   which is easier to solder and mill than 1.27 mm; bend the outer leads out to fit.
+part nfet-2n7000 {
+    symbol "Transistor_FET:2N7000"
+    reference Q
+    value "2N7000"
+    description "N-channel MOSFET, 60 V, 200 mA, TO-92, through-hole"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/nds7002a-d.pdf"
+    manufacturer onsemi
+
+    pin GATE input
+    pin SOURCE passive
+    pin DRAIN passive
+
+    package to92 footprint="Package_TO_SOT_THT:TO-92_Inline_Wide" {
+        order mpn="2N7000TA" lcsc=C107290
+        pad SOURCE 1
+        pad GATE 2
+        pad DRAIN 3
+    }
+}
+
+// onsemi 1N5245BTR: 15 V 500 mW zener, DO-35 axial glass (JEDEC DO-204AH), through-hole.
+// Datasheet: onsemi 1N5221B series (../datasheets/1N5245B.pdf).
+// - VZ 14.25 / 15.0 / 15.75 V min/typ/max at IZT 8.5 mA; IR 0.1 µA max at VR 11 V (p. 2).
+// - PD 500 mW (p. 1). Body 3.05-4.56 mm long; cathode marked by the band (p. 4).
+// Mounted standing, cathode lead up over the body (KiCad pad 1 = cathode).
+part zener-do35 {
+    symbol "Device:D_Zener"
+    reference D
+    description "Zener diode, DO-35 axial, through-hole"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/1n5221b-d.pdf"
+    manufacturer onsemi
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package do35 footprint="Diode_THT:D_DO-35_SOD27_P2.54mm_Vertical_CathodeUp" {
+        pad K 1
+        pad A 2
+    }
+}
+
+// onsemi MC7805CTG: 5 V, 1 A fixed linear regulator, TO-220, through-hole. Second source: ST
+// L7805CV (same pinout and ratings).
+// Datasheets: onsemi MC7800/D (../datasheets/MC7800.pdf); ST L78 DS0422 Rev 38 (../datasheets/L7805.pdf).
+// - VI 35 V absolute maximum for 5-18 V outputs (MC7800 p. 1; L78 p. 4, Table 1).
+// - VO 4.8-5.2 V at TJ 25 °C; quiescent current 3.2 mA typ, 6.5 mA max for the MC7805C
+//   (MC7800 p. 3). Dropout 2 V typ at 1 A (L78 p. 13, Table 10).
+// - RthJA 65 °C/W for the TO-220 (case 221A, MC7800 p. 1); 50 °C/W (L78 p. 4, Table 2).
+//   TJ 0 to +125 °C for the C grade (MC7800 p. 22, ordering table).
+// - Cin 0.33 µF "required if regulator is located an appreciable distance from power supply
+//   filter"; CO not needed for stability but improves transient response, and values under 0.1 µF
+//   could cause instability (MC7800 p. 1).
+// - Pinout: 1 input, 2 ground, 3 output; the tab is pin 2 (MC7800 p. 1). That is pins 1, 2, 3 of
+//   KiCad's TO-220-3 footprints.
+part reg-7805 {
+    symbol "Regulator_Linear:L7805"
+    reference U
+    value "7805"
+    description "5 V 1 A fixed positive linear regulator, 35 V input max, TO-220, through-hole"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/mc7800-d.pdf"
+    manufacturer onsemi
+
+    pin IN power_in
+    pin GND power_in
+    pin OUT power_out
+
+    package to220 footprint="Package_TO_SOT_THT:TO-220-3_Vertical" {
+        order mpn="MC7805CTG" lcsc=C22456
+        pad IN 1
+        pad GND 2
+        pad OUT 3
+    }
+}
+
+// JST XH 2.50 mm four-position top-entry through-hole header, B4B-XH-A(LF)(SN). Same family and
+// ratings as jst-xh-3: 3 A AC/DC (AWG #22), 250 V AC/DC (../datasheets/JST_XH.pdf, p. 1).
+part jst-xh-4 {
+    symbol "Connector_Generic:Conn_01x04"
+    reference J
+    value "JST XH 4-pin"
+    description "JST XH 2.50 mm four-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+    pin 4 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" {
+        order mpn="B4B-XH-A(LF)(SN)" lcsc=C144395
+        pad 1 1
+        pad 2 2
+        pad 3 3
+        pad 4 4
+    }
+}
