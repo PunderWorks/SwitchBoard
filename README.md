@@ -1,6 +1,11 @@
 <h1 align="center">Switch Board</h1>
 
 <p align="center">
+  <img src="PCB/assets/SwitchBoard-v1.1-front.png" alt="Switch Board v1.1, front: WAGO lever terminals for power in (left) and out (right), the TO-220 P-channel MOSFET standing between them, the JST-XH switch header with B, S and G marked top left beside the gate resistors, zener and capacitor, the 2N7000 and its resistors top right, and the PunderWorks logo with SWITCH BOARD v1.1, 24V 10A MAX along the bottom" width="49%">
+  <img src="PCB/assets/SwitchBoard-v1.1-rear.png" alt="Switch Board v1.1, back: the through-hole solder joints, the VIN, VOUT and GND copper pours with their stitching vias, and the two M3 mounting holes in opposite corners" width="49%">
+</p>
+
+<p align="center">
   A small pass-through power board that lets a low-power switch turn a high-current supply on and off.
 </p>
 
