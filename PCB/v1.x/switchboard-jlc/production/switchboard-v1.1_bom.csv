@@ -1,0 +1,9 @@
+﻿Designator,Footprint,Quantity,Value,LCSC Part #
+"C1, C2",C_Rect_L4.0mm_W2.5mm_P2.50mm,2,100nF 50V X7R radial MLCC 4.0x2.6mm body 2.5mm leads | K104K15X7RF53L2 | Vishay,C1620173
+D1,D_DO-35_SOD27_P2.54mm_Vertical_CathodeUp,1,15V,C258183
+"J1, J2",TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal,2,WAGO 2601-1102,
+J3,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,1,JST XH 3-pin,C144394
+Q1,TO-220-3_Vertical,1,SUP70101EL,C5932059
+Q2,TO-92_Inline_Wide,1,2N7000,C107290
+"R1, R2",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,2,10kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-10K | Yageo,C172967
+"R3, R4",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,2,100kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-100K | Yageo,C172965

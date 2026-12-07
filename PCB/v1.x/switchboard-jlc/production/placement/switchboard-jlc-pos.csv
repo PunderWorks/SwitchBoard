@@ -1,0 +1,13 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"C1","100nF 50V X7R radial MLCC 4.0x2.6mm body 2.5mm leads | K104K15X7RF53L2 | Vishay","C_Rect_L4.0mm_W2.5mm_P2.50mm",114.750000,-111.250000,90.000000,top
+"C2","100nF 50V X7R radial MLCC 4.0x2.6mm body 2.5mm leads | K104K15X7RF53L2 | Vishay","C_Rect_L4.0mm_W2.5mm_P2.50mm",128.800000,-102.400000,-90.000000,top
+"D1","15V","D_DO-35_SOD27_P2.54mm_Vertical_CathodeUp",108.600000,-111.250000,90.000000,top
+"J1","WAGO 2601-1102","TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal",105.350000,-115.900000,-90.000000,top
+"J2","WAGO 2601-1102","TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal",131.800000,-119.400000,90.000000,top
+"J3","JST XH 3-pin","JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",108.850000,-103.000000,0.000000,top
+"Q1","SUP70101EL","TO-220-3_Vertical",118.600000,-110.820000,-90.000000,top
+"Q2","2N7000","TO-92_Inline_Wide",129.300000,-109.300000,180.000000,top
+"R1","10kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-10K | Yageo","R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",111.600000,-111.250000,90.000000,top
+"R2","10kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-10K | Yageo","R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",118.600000,-106.400000,0.000000,top
+"R3","100kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-100K | Yageo","R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",120.450000,-102.400000,0.000000,top
+"R4","100kΩ 1% 1/4W metal film axial 6.3x2.4mm body mounted vertical | MFR-25FTE52-100K | Yageo","R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",125.650000,-102.400000,-90.000000,top

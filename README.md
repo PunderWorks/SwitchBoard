@@ -131,9 +131,50 @@ layouts sync from one circuit and the BOM above covers both.
   annular ring, 0.4 mm copper to edge.
 - Silkscreen, all on the front: IN/OUT and +/− at the terminals, and B / S / G above J3's pins
   1-3 (BAT+, SW, GND).
-- Signal traces are routed by hand. DRC is clean with every net connected. To order: refill
-  zones, rerun DRC, then export gerbers and drill files (e.g. with the JLC plugin into
-  `production/`).
+- Signal traces are routed by hand. DRC is clean with every net connected.
+
+### Ordering from JLCPCB
+
+The fab files are in [`PCB/v1.x/switchboard-jlc/production/`](PCB/v1.x/switchboard-jlc/production),
+in the same layout PowerBoards uses. `scripts/export_production.sh` regenerates them, and it won't
+export unless DRC reports no errors and no unconnected pads.
+
+| Path | Contents |
+|---|---|
+| `jlcpcb/switchboard-jlc-gerbers.zip` | **Upload this.** Gerbers (Protel extensions), PTH/NPTH drills, drill maps, job file |
+| `gerbers/` | The same files, unzipped |
+| `bom/switchboard-jlc-bom.csv` | Purchasing BOM (`stackup bom --locked`) |
+| `placement/switchboard-jlc-pos.csv` | Placement file (not needed for bare boards) |
+| `switchboard-v1.1.zip`, `switchboard-v1.1_*.csv`, `netlist.ipc` | The Fabrication Toolkit's JLCPCB set, if JLCPCB ever assembles it |
+
+Order settings:
+- Layers: 2
+- Size: 39.9 × 31.7 mm, as JLCPCB measures it with the outline's line width
+- Thickness: 1.6 mm
+- Outer copper: 1 oz
+- Surface finish: lead-free HASL or ENIG
+- Assembly: none
+- Mark on PCB: "Remove Mark" if you don't want JLCPCB's order number printed on the board (the
+  board has no spot reserved for it).
+
+Buy the parts from the BOM above. On 2026-12-06 DigiKey had them all. Mouser was out of the
+WAGO and the JST header. LCSC was out of the 100 kΩ resistor. Any 2N7000 in TO-92 fits Q2;
+spread straight leads to the footprint's 2.54 mm pitch.
+
+### First-board checks
+
+1. Before fitting anything, check with a meter that VIN, VOUT and GND are not shorted to each
+   other, from J1 and J2.
+2. Fit the parts. Check orientation: D1's band (cathode) on the pad marked K; Q2's flat side as
+   the silkscreen shows; Q1's metal tab toward J2.
+3. Power from a current-limited bench supply at 12 V, with the switch open. The output stays at
+   0 V, and the input draws under 1 µA.
+4. Close the switch. The output rises to the input, and the input draws about 0.7 mA at 12 V
+   (VIN / 20 kΩ plus VIN / 200 kΩ). Repeat at 25.2 V (about 1.4 mA).
+5. Open the switch. The output falls within about 30 ms.
+6. Plug in a charged 6S pack with the switch open. The output stays off (C1 holds Q1's gate).
+7. Load to 10 A and let it settle. Q1 should run about 65 °C above ambient, and the voltage drop
+   from J1+ to J2+ should be about 0.1 V.
 
 ## Repository layout
 
@@ -143,6 +184,7 @@ layouts sync from one circuit and the BOM above covers both.
 | [`PCB/v1.x/switchboard-jlc/`](PCB/v1.x/switchboard-jlc) | KiCad layout of the same circuit for a plated JLCPCB board |
 | [`PCB/libraries/`](PCB/libraries) | Footprints shared by every board version (the PunderWorks logo) |
 | [`scripts/spice/`](scripts/spice) | ngspice simulation of the switch |
+| [`scripts/export_production.sh`](scripts/export_production.sh) | Regenerates the JLCPCB board's `production/` files |
 | [`scripts/make_logo_footprint.py`](scripts/make_logo_footprint.py) | Turns the logo PNG into its silkscreen footprint |
 
 ## Development
@@ -158,4 +200,7 @@ stackup bom PCB/v1.x/switchboard/stackup/board.kdl --locked -o switchboard-bom.c
 
 # Simulate the switch (needs KiCad installed for its ngspice)
 python3 scripts/spice/switchboard_sim.py
+
+# Regenerate the JLCPCB board's fab files (DRC must be clean)
+scripts/export_production.sh
 ```
