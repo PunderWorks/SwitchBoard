@@ -29,6 +29,10 @@ Hardware work (circuit, parts, Stackup KDL, KiCad layout, BOM, fab orders) follo
 - The circuit source is `PCB/v1.x/switchboard/stackup/board.kdl`. Run
   `stackup check PCB/v1.x/switchboard/stackup/board.kdl`, then sync the PCB with the Stackup
   KiCad plugin.
+- Two KiCad layouts share that circuit: `PCB/v1.x/switchboard/` (single-sided routing, for the
+  Makera) and `PCB/v1.x/switchboard-jlc/` (plated two-layer, for JLCPCB). The JLC board's
+  `.stackup_sch` points at `../switchboard/stackup/board.kdl`; sync both after a circuit change.
+  The JLC board's WAGO pads are widened to 1.9 mm for JLCPCB's annular-ring minimum.
 - Parts come from the Stackup library pinned in `manifest.kdl` (`stackup-eda/library`). A part
   that isn't specific to Switch Board belongs there, not in the board's `parts.kdl`.
 - Prefer common parts (several makers, broadly stocked, one package per name).

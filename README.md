@@ -104,11 +104,42 @@ and compare it after any part change.
 - The mounting holes are KiCad *board-only* footprints, so they stay off the BOM and a Stackup
   sync leaves them alone.
 
+## JLCPCB board (v1.1)
+
+[`PCB/v1.x/switchboard-jlc/`](PCB/v1.x/switchboard-jlc) is a second layout of the same circuit,
+for a plated two-layer board from JLCPCB. Parts are still all through-hole, fitted on the top
+and hand-soldered. Its `.stackup_sch` points at `../switchboard/stackup/board.kdl`, so both
+layouts sync from one circuit and the BOM above covers both.
+
+- 39.8 × 29.6 mm, two layers, 1 oz copper. Two unplated M3 holes, top left and bottom right,
+  with copper kept 3.5 mm from each center.
+- Q1's source pin sits on the + row of both terminals, so each 10 A net runs straight across the
+  board on both layers:
+  - VIN: J1+ to Q1's source (bottom pin). The pour is 5 mm tall.
+  - VOUT: Q1's drain (middle pin) to J2+. The pour is 5.4 mm tall.
+  - GND: J1− to J2− along the bottom edge, 11 mm tall.
+  Stitching vias (0.4 mm drill, tented) tie the two layers together.
+- Power pads connect solid to the pours. The control parts and their GND/VIN pads use thermal
+  spokes, so they hand-solder easily. The WAGO pins need a hot iron.
+- Zone priorities (VOUT 4, VIN 3, GND 2, control pours 1-0) decide which pour gives way around
+  Q1's pins.
+- The board's J1 and J2 pads are 1.9 × 2.3 mm (the stock land is 1.5 mm wide). With WAGO's
+  1.2 mm hole (datasheet p. 2), the stock pad leaves a 0.15 mm ring, under JLCPCB's 0.18 mm
+  minimum ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)). Stackup sync keeps
+  the wider pads; a sync that swaps the footprint would bring back the narrow ones.
+- Design rules are set for JLCPCB with margin: 0.15 mm track and space, 0.3 mm drill, 0.18 mm
+  annular ring, 0.4 mm copper to edge.
+- Silkscreen: IN/OUT and +/− at the terminals. J3's pinout (BAT+, SW, GND) is on the back.
+  `JLCJLCJLCJLC` on the back marks where JLCPCB prints its order number.
+- Signal traces are routed by hand. Before ordering: route them, refill zones, run DRC to zero,
+  then export gerbers and drill files (e.g. with the JLC plugin into `production/`).
+
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| [`PCB/v1.x/switchboard/`](PCB/v1.x/switchboard) | Stackup circuit design (`stackup/`), KiCad layout, and datasheets |
+| [`PCB/v1.x/switchboard/`](PCB/v1.x/switchboard) | Stackup circuit design (`stackup/`), KiCad layout (milled board), and datasheets |
+| [`PCB/v1.x/switchboard-jlc/`](PCB/v1.x/switchboard-jlc) | KiCad layout of the same circuit for a plated JLCPCB board |
 | [`PCB/libraries/`](PCB/libraries) | Footprints shared by every board version (the PunderWorks logo) |
 | [`scripts/spice/`](scripts/spice) | ngspice simulation of the switch |
 | [`scripts/make_logo_footprint.py`](scripts/make_logo_footprint.py) | Turns the logo PNG into its silkscreen footprint |
