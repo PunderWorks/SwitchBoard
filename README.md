@@ -112,7 +112,7 @@ and hand-soldered. Its `.stackup_sch` points at `../switchboard/stackup/board.kd
 layouts sync from one circuit and the BOM above covers both.
 
 - 39.8 × 31.6 mm, two layers, 1 oz copper. Two unplated M3 holes, top left and bottom right,
-  with copper kept 3.5 mm from each center.
+  each 3.65 mm in from both edges, with copper kept 3.5 mm from each center.
 - Q1's source pin sits on the + row of both terminals, so each 10 A net runs straight across the
   board on both layers:
   - VIN: J1+ to Q1's source (bottom pin). The pour is 5 mm tall.
