@@ -1,0 +1,1549 @@
+                                                                                               Share Feedback                    DATA SHEET
+                                                                                               Your Opinion Matters         www.onsemi.com
+
+
+Voltage Regulators –
+Positive                                                                                                                           TO−220
+                                                                                                                                  T SUFFIX
+                                                                                                                                 CASE 221AB
+1.0 A                                                                                                                           Heatsink surface
+                                                                                           1                                   connected to Pin 2.
+MC7800, MC7800A,                                                                               2
+                                                                                                   3
+
+MC7800AE, NCV7800                                                                                              Pin 1. Input         D2PAK−3
+                                                                                                                   2. Ground       D2T SUFFIX
+  These voltage regulators are monolithic integrated circuits designed                   1                         3. Output        CASE 936
+as fixed−voltage regulators for a wide variety of applications                                   3
+including local, on−card regulation. These regulators employ internal                           Heatsink surface (shown as terminal 4 in
+current limiting, thermal shutdown, and safe−area compensation. With                           case outline drawing) is connected to Pin 2.
+adequate heatsinking they can deliver output currents in excess of                                         4
+1.0 A. Although designed primarily as a fixed voltage regulator, these                                                              DPAK−3
+                                                                                                                                   DT SUFFIX
+devices can be used with external components to obtain adjustable                         1 2                                      CASE 369C
+voltages and currents.                                                                             3
+
+Features
+                                                                                                       STANDARD APPLICATION
+• Output Current in Excess of 1.0 A
+• No External Components Required                                                                  Input         MC78XX               Output
+• Internal Thermal Overload Protection                                                             Cin*
+• Internal Short Circuit Current Limiting                                                      0.33 mF
+                                                                                                                                     CO**
+
+• Output Transistor Safe−Area Compensation
+• Output Voltage Offered in 1.5%, 2% and 4% Tolerance                                          A common ground is required between the
+• Available in Surface Mount D2PAK−3, DPAK−3 and Standard                                    input and the output voltages. The input voltage
+                                                                                             must remain typically 2.0 V above the output
+  3−Lead Transistor Packages
+                                                                                             voltage even during the low point on the input
+• NCV Prefix for Automotive and Other Applications Requiring                                 ripple voltage.
+  Unique Site and Control Change Requirements; AEC−Q100                                      XX, These two digits of the type number
+  Qualified and PPAP Capable                                                                     indicate nominal voltage.
+• These are Pb−Free Devices                                                                     * Cin is required if regulator is located an
+                                                                                                  appreciable distance from power supply
+                                                                                                  filter.
+ MAXIMUM RATINGS (TA = 25°C, unless otherwise noted)
+                                                                                               ** CO is not needed for stability; however,
+                                                            Value                 Unit            it does improve transient response. Values
+                                                                                                  of less than 0.1 mF could cause instability.
+               Rating                     Symbol    369C 221A        936
+ Input Voltage           (5.0 − 18 V)         VI              35                  Vdc
+                               (24 V)                         40                                       ORDERING INFORMATION
+                                                                                         See detailed ordering and shipping information in the package
+ Power Dissipation                           PD      Internally Limited            W     dimensions section on page 21 of this data sheet.
+ Thermal Resistance,                        RqJA    92       65     Figure        °C/W
+ Junction−to−Ambient                                                  15
+                                                                                                   DEVICE MARKING INFORMATION
+ Thermal Resistance,                        RqJC    5.0      5.0        5.0       °C/W   See general marking information in the device marking
+ Junction−to−Case                                                                        section on page 24 of this data sheet.
+
+ Storage Junction Temperature                Tstg         −65 to +150              °C
+ Range
+
+ Operating Junction Temperature               TJ             +150                  °C
+Stresses exceeding those listed in the Maximum Ratings table may damage the
+device. If any of these limits are exceeded, device functionality should not be
+assumed, damage may occur and reliability may be affected.
+*This device series contains ESD protection and exceeds the following tests:
+ Human Body Model 2000 V per MIL_STD_883, Method 3015.
+ Machine Model Method 200 V.
+
+
+
+© Semiconductor Components Industries, LLC, 2014                              1                                       Publication Order Number:
+November, 2021 − Rev. 29                                                                                                             MC7800/D
+                                       MC7800, MC7800A, MC7800AE, NCV7800
+
+                                                                                                                                                                   Vin
+                                                 MC7800                      R24
+                                                                             50                                                           D2
+                                                                                                                                          Zener
+                         LAT                                                 LAT 3 A
+                         Q17                                                 Q18                                                      R19
+                                                                                                                                      27.5 k
+                                                                                                                          Q19
+                                                                                                                          QNPN                             Q20
+                                                                                                                                                           QNPN
+                                                                                              C3      1.0 P                                       R14
+                                                                                                                                                  1.0 k
+                                                                                    Q10
+                                                                                   QNPN
+                                                                                                                                                    R15
+R18                                                                                                                                 R21             680     R23
+100 k                                                                                           R22                                 600                     0.2
+                                                                                                100
+                                                                                                                                                                                 Vout
+        Q7                                                                                                                                                                       5.01
+        QNPN                           Q5
+                                       QNPN 2                                                                                                                             R30
+        R17                                                                                                         Q12                                                   18 k
+        9.0 k                 Q9                                                                                   QNPN                                                           Sense
+                           QNPN 2                                                                                                                   R12           R29
+                         Q6                       R11                                                                                              3.0 k          9.0 k
+D1                                                15 k                              Q15
+Zener                    QNPN
+                                                                                   QNPN                                                             R25           R28
+        R1
+        10.66 k                                                                                                                                    6.0 k          9.0 k
+                                                                                                                  R16                R10
+                                                                                                R20                       3340-(3316ACT)
+                                                                                                                  600                               R26           R27
+                                                                                                17500
+                  Q8
+                                                                                                                                                   3.0 k          9.0 k
+                  QNPN
+        R2
+        1.56 k
+                                                                                                                  R9
+                                                  R5                                                              3.0 k                           R13
+                                                  4.5 k                                                                     SUB                   11660
+                                 Q14                                                                                        Q11 2
+                                QNPN                                    Q1                              C1
+                                                     C2                                          N+     30 P
+                                                    3.0 P      QNPN 6
+                                                                                               Q4
+                                                                                              QNPN
+                                                              Q13                                                 Q3
+                                                              QNPN                                                QNPN
+                                                                                       Q2    Q16
+                                         R6                                            QNPN 4
+                                         1.0 k                                             Diode
+
+                                                                         R7             R3                R8
+                                                                         14 k           1.8 k             5.0 k
+
+
+
+
+                                                            This device contains 22 active transistors.
+
+                                                  Figure 1. Representative Schematic Diagram
+
+
+
+
+                                                                        www.onsemi.com                                                                             Share Feedback
+                                                                                          2                                                                        Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 10 V, IO = 500 mA, TJ = Tlow to 125°C (Note 1), unless otherwise noted)
+                                                                     MC7805B, NCV7805B                      MC7805C
+                   Characteristic                      Symbol       Min        Typ       Max        Min        Typ        Max       Unit
+ Output Voltage (TJ = 25°C)                               VO        4.8        5.0        5.2        4.8       5.0         5.2      Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)          VO                                                                        Vdc
+  7.0 Vdc ≤ Vin ≤ 20 Vdc                                             −          −         −         4.75       5.0        5.25
+  8.0 Vdc ≤ Vin ≤ 20 Vdc                                            4.75       5.0       5.25        −          −          −
+ Line Regulation (Note 4)                               Regline                                                                     mV
+   7.5 Vdc ≤ Vin ≤ 20 Vdc, 1.0 A                                     −         5.0       100         −         0.5         20
+   8.0 Vdc ≤ Vin ≤ 12 Vdc                                            −         1.3       50          −         0.8         10
+ Load Regulation (Note 4)                              Regload                                                                      mV
+   5.0 mA ≤ IO ≤ 1.0 A                                               −        1.3        100         −         1.3         25
+   5.0 mA ≤ IO ≤ 1.5 A (TA = 25°C)                                   −        0.15       50          −         1.3         25
+ Quiescent Current                                        IB         −         3.2        8.0        −         3.2         6.5      mA
+ Quiescent Current Change                                DIB                                                                        mA
+  7.0 Vdc ≤ Vin ≤ 25 Vdc                                             −          −          −         −         0.3         1.0
+  5.0 mA ≤ IO ≤ 1.0 A (TA = 25°C)                                    −          −         0.5        −         0.08        0.8
+ Ripple Rejection                                        RR                                                                         dB
+   8.0 Vdc ≤ Vin ≤ 18 Vdc, f = 120 Hz                                −         68          −         62         83         −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)               VI − VO       −         2.0         −         −         2.0         −        Vdc
+ Output Noise Voltage (TA = 25°C)                         Vn                                                                       mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                −         10          −         −          10         −
+ Output Resistance f = 1.0 kHz                            rO         −         0.9         −         −         0.9         −        mW
+ Short Circuit Current Limit (TA = 25°C)                 ISC                                                                         A
+   Vin = 35 Vdc                                                      −         0.2         −         −         0.6         −
+ Peak Output Current (TJ = 25°C)                         Imax        −         2.2         −         −         2.2         −         A
+ Average Temperature Coefficient of Output Voltage      TCVO         −        −0.3         −         −         −0.3        −       mV/°C
+1. Tlow = 0°C for MC78XXC, MC78XXAC,
+        = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+2. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+   separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                          www.onsemi.com                                              Share Feedback
+                                                                    3                                                 Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 10 V, IO = 1.0 A, TJ = Tlow to 125°C (Note 3), unless otherwise noted)
+                                                                                      MC7805AB/MC7805AC/NCV7805AB
+                           Characteristic                               Symbol         Min             Typ            Max          Unit
+ Output Voltage (TJ = 25°C)                                               VO            4.9            5.0            5.1          Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)                          VO                                                       Vdc
+  7.5 Vdc ≤ Vin ≤ 20 Vdc                                                                4.8            5.0            5.2
+ Line Regulation (Note 4)                                               Regline                                                    mV
+   7.5 Vdc ≤ Vin ≤ 25 Vdc, IO = 500 mA                                                   −             0.5            10
+   8.0 Vdc ≤ Vin ≤ 12 Vdc, IO = 1.0 A                                                    −             0.8            12
+   8.0 Vdc ≤ Vin ≤ 12 Vdc, IO = 1.0 A, TJ = 25°C                                         −             1.3            4.0
+   7.3 Vdc ≤ Vin ≤ 20 Vdc, IO = 1.0 A, TJ = 25°C                                         −             4.5            10
+ Load Regulation (Note 4)                                               Regload                                                    mV
+   5.0 mA ≤ IO ≤ 1.5 A, TJ = 25°C                                                        −            1.3              25
+   5.0 mA ≤ IO ≤ 1.0 A                                                                   −            0.8              25
+   250 mA ≤ IO ≤ 750 mA                                                                  −            0.53             15
+ Quiescent Current                                                        IB             −             3.2            6.0          mA
+ Quiescent Current Change                                                DIB                                                       mA
+  8.0 Vdc ≤ Vin ≤ 25 Vdc, IO = 500 mA                                                    −            0.3             0.8
+  7.5 Vdc ≤ Vin ≤ 20 Vdc, TJ = 25°C                                                      −             −              0.8
+  5.0 mA ≤ IO ≤ 1.0 A                                                                    −            0.08            0.5
+ Ripple Rejection                                                         RR                                                        dB
+   8.0 Vdc ≤ Vin ≤ 18 Vdc, f = 120 Hz, IO = 500 mA                                      68             83              −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                                VI − VO          −             2.0             −           Vdc
+ Output Noise Voltage (TA = 25°C)                                         Vn                                                      mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                                    −             10              −
+ Output Resistance (f = 1.0 kHz)                                          rO             −             0.9             −           mW
+ Short Circuit Current Limit (TA = 25°C)                                  ISC                                                       A
+   Vin = 35 Vdc                                                                          −             0.2             −
+ Peak Output Current (TJ = 25°C)                                         Imax            −             2.2             −            A
+ Average Temperature Coefficient of Output Voltage                      TCVO             −            −0.3             −          mV/°C
+3. Tlow = 0°C for MC78XXC, MC78XXAC,
+        = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+4. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+   separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                          www.onsemi.com                                             Share Feedback
+                                                                    4                                                Your Opinion Matters
+                                        MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 14 V, IO = 500 mA, TJ = Tlow to 125°C (Note 5), unless otherwise noted)
+                                                                        MC7808B/NCV7808B                    MC7808C
+                     Characteristic                      Symbol         Min      Typ       Max       Min       Typ        Max      Unit
+ Output Voltage (TJ = 25°C)                                VO           7.7      8.0       8.3       7.7        8.0       8.3      Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)           VO                                                                      Vdc
+  10.5 Vdc ≤ Vin ≤ 23 Vdc                                                −        −         −        7.6        8.0       8.4
+  11.5 Vdc ≤ Vin ≤ 23 Vdc                                               7.6      8.0       8.4        −          −         −
+ Line Regulation, TJ = 25°C, (Note 6)                    Regline                                                                    mV
+   10.5 Vdc ≤ Vin ≤ 25 Vdc                                               −       6.0       160        −         6.0       32
+   11 Vdc ≤ Vin ≤ 17 Vdc                                                 −       1.7       80         −         1.7       16
+ Load Regulation, TJ = 25°C (Note 6)                     Regload                                                                    mV
+   5.0 mA ≤ IO ≤ 1.5 A                                                   −       1.4       160        −         1.4       35
+ Quiescent Current                                          IB           −       3.3       8.0        −         3.3       8.0       mA
+ Quiescent Current Change                                  DIB                                                                      mA
+  10.5 Vdc ≤ Vin ≤ 25 Vdc                                                −        −         −         −          −        1.0
+  5.0 mA ≤ IO ≤ 1.0 A                                                    −        −        0.5        −          −        0.5
+ Ripple Rejection                                          RR                                                                       dB
+   11.5 Vdc ≤ Vin ≤ 18 Vdc, f = 120 Hz                                   −        62        −         56        62         −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                 VI − VO         −       2.0        −         −         2.0        −       Vdc
+ Output Noise Voltage (TA = 25°C)                           Vn                                                                    mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                    −        10        −         −         10         −
+ Output Resistance f = 1.0 kHz                              rO           −       0.9        −         −         0.9        −        mW
+ Short Circuit Current Limit (TA = 25°C)                   ISC                                                                       A
+   Vin = 35 Vdc                                                          −       0.2        −         −         0.2        −
+ Peak Output Current (TJ = 25°C)                           Imax          −       2.2        −         −         2.2        −         A
+ Average Temperature Coefficient of Output Voltage        TCVO           −       −0.4       −         −        −0.4        −      mV/°C
+5. Tlow = 0°C for MC78XXC, MC78XXAC,
+        = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+6. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+   separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                          www.onsemi.com                                              Share Feedback
+                                                                    5                                                 Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 14 V, IO = 1.0 A, TJ = Tlow to 125°C (Note 7), unless otherwise noted)
+                                                                                   MC7808AB/MC7808AC/NCV7808AB
+
+                        Characteristic                            Symbol           Min              Typ              Max           Unit
+ Output Voltage (TJ = 25°C)                                         VO             7.84             8.0              8.16          Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)                    VO                                                             Vdc
+  10.6 Vdc ≤ Vin ≤ 23 Vdc                                                           7.7             8.0              8.3
+
+ Line Regulation (Note 8)                                         Regline                                                          mV
+   10.6 Vdc ≤ Vin ≤ 25 Vdc, IO = 500 mA                                              −              6.0               15
+   11 Vdc ≤ Vin ≤ 17 Vdc, IO = 1.0 A                                                 −              1.7               18
+   10.4 Vdc ≤ Vin ≤ 23 Vdc, TJ = 25°C                                                −              5.0               15
+ Load Regulation (Note 8)                                         Regload                                                          mV
+   5.0 mA ≤ IO ≤ 1.5 A, TJ = 25°C                                                    −              1.4               25
+   5.0 mA ≤ IO ≤ 1.0 A                                                               −              1.0               25
+   250 mA ≤ IO ≤ 750 mA                                                              −              0.22              15
+ Quiescent Current                                                   IB              −              3.3              6.0           mA
+ Quiescent Current Change                                           DIB                                                            mA
+  11 Vdc ≤ Vin ≤ 25 Vdc, IO = 500 mA                                                 −               −               0.8
+  10.6 Vdc ≤ Vin ≤ 23 Vdc, IO = 1.0 A, TJ = 25°C                                     −               −               0.8
+  5.0 mA ≤ IO ≤ 1.0 A                                                                −               −               0.5
+ Ripple Rejection                                                   RR                                                              dB
+   11.5 Vdc ≤ Vin ≤ 21.5 Vdc, f = 120 Hz, IO = 500 mA                               56               62               −
+
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                          VI − VO            −              2.0               −            Vdc
+ Output Noise Voltage (TA = 25°C)                                    Vn                                                           mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                                −               10               −
+
+ Output Resistance f = 1.0 kHz                                       rO              −              0.9               −            mW
+ Short Circuit Current Limit (TA = 25°C)                            ISC                                                             A
+   Vin = 35 Vdc                                                                      −              0.2               −
+
+ Peak Output Current (TJ = 25°C)                                    Imax             −              2.2               −             A
+ Average Temperature Coefficient of Output Voltage                 TCVO              −              −0.4              −           mV/°C
+7. Tlow = 0°C for MC78XXC, MC78XXAC,
+        = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+8. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+   separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                          www.onsemi.com                                             Share Feedback
+                                                                    6                                                Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 15 V, IO = 500 mA, TJ = Tlow to 125°C (Note 9), unless otherwise noted)
+                                                                          MC7809B/NCV7809B                   MC7809C
+                     Characteristic                      Symbol          Min     Typ       Max        Min       Typ        Max      Unit
+ Output Voltage (TJ = 25°C)                                 VO           8.65     9.0      9.35       8.65      9.0        9.35     Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)            VO                                                                      Vdc
+  11.5 Vdc ≤ Vin ≤ 24 Vdc                                                8.55     9.0      9.45       8.55      9.0        9.45
+ Line Regulation, TJ = 25°C (Note 10)                     Regline                                                                    mV
+   11 Vdc ≤ Vin ≤ 26 Vdc                                                  −       6.2       32         −        6.2        32
+   11.5 Vdc ≤ Vin ≤ 17 Vdc                                                −       1.8       16         −        1.8        16
+ Load Regulation, TJ = 25°C (Note 10)                    Regload                                                                     mV
+   5.0 mA ≤ IO ≤ 1.5 A                                                    −       1.5       35         −        1.5        35
+ Quiescent Current                                          IB            −       3.4       8.0        −        3.4        8.0       mA
+ Quiescent Current Change                                  DIB                                                                       mA
+  11.5 Vdc ≤ Vin ≤ 26 Vdc                                                 −        −        1.0        −         −         1.0
+  5.0 mA ≤ IO ≤ 1.0 A                                                     −        −        0.5        −         −         0.5
+ Ripple Rejection                                           RR                                                                       dB
+   11.5 Vdc ≤ Vin ≤ 21.5 Vdc, f = 120 Hz                                 56       61         −         56        61         −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                 VI − VO          −       2.0        −         −        2.0         −       Vdc
+ Output Noise Voltage (TA = 25°C)                           Vn                                                                     mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                     −       10         −         −         10         −
+ Output Resistance f = 1.0 kHz                              rO            −       1.0        −         −        1.0         −        mW
+ Short Circuit Current Limit (TA = 25°C)                    ISC                                                                       A
+   Vin = 35 Vdc                                                           −       0.2        −         −        0.2         −
+ Peak Output Current (TJ = 25°C)                           Imax           −       2.2        −         −        2.2         −         A
+ Average Temperature Coefficient of Output Voltage        TCVO            −      −0.5        −         −        −0.5        −      mV/°C
+9. Tlow = 0°C for MC78XXC, MC78XXAC,
+        = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+10. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                     7                                                 Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 15 V, IO = 1.0 A, TJ = Tlow to 125°C (Note 11), unless otherwise noted)
+                                                                                                MC7809AB/MC7809AC
+                           Characteristic                                Symbol           Min          Typ           Max          Unit
+  Output Voltage (TJ = 25°C)                                               VO             8.82          9.0          9.18          Vdc
+  Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)                          VO                                                      Vdc
+   11.5 Vdc ≤ Vin ≤ 24 Vdc                                                                8.65          9.0          9.35
+  Line Regulation (Note 12)                                              Regline                                                   mV
+    11.5 Vdc ≤ Vin ≤ 26 Vdc, IO = 500 mA                                                   −            6.2          16
+    12 Vdc ≤ Vin ≤ 17 Vdc, IO = 1.0 A                                                      −            1.8          7.0
+    11.5 Vdc ≤ Vin ≤ 24 Vdc, TJ = 25°C                                                     −            5.2          16
+  Load Regulation (Note 12)                                              Regload                                                   mV
+    5.0 mA ≤ IO ≤ 1.5 A, TJ = 25°C                                                         −             −            25
+    5.0 mA ≤ IO ≤ 1.0 A                                                                    −             −            25
+    250 mA ≤ IO ≤ 750 mA                                                                   −             −            15
+  Quiescent Current                                                         IB             −            3.3          6.0           mA
+  Quiescent Current Change                                                 DIB                                                     mA
+   11.5 Vdc ≤ Vin ≤ 26 Vdc, IO = 500 mA                                                    −             −           0.8
+   11.5 Vdc ≤ Vin ≤ 24 Vdc, IO = 1.0 A, TJ = 25°C                                          −             −           0.8
+   5.0 mA ≤ IO ≤ 1.0 A                                                                     −             −           0.5
+  Ripple Rejection                                                         RR                                                      dB
+    11.5 Vdc ≤ Vin ≤ 21.5 Vdc, f = 120 Hz, IO = 500 mA                                     56           61            −
+  Dropout Voltage (IO = 1.0 A, TJ = 25°C)                                VI _ VO                        2.0                        Vdc
+  Output Noise Voltage (TA = 25°C)                                         Vn                                                    mV/VO
+   10 Hz ≤ f ≤ 100 kHz                                                                     −            10            −
+
+  Output Resistance f = 1.0 kHz                                            rO              −            1.0           −            mW
+  Short Circuit Current Limit (TA = 25°C)                                  ISC                                                      A
+    Vin = 35 Vdc                                                                           −            0.2           −
+
+  Peak Output Current (TJ = 25°C)                                          Imax            −            2.2           −             A
+  Average Temperature Coefficient of Output Voltage                       TCVO             −           −0.5           −          mV/°C
+11. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB.
+12. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                             Share Feedback
+                                                                     8                                                Your Opinion Matters
+                                       MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 19 V, IO = 500 mA, TJ = Tlow to 125°C (Note 13), unless otherwise noted)
+                                                                          MC7812B/NCV7812B                   MC7812C
+                     Characteristic                      Symbol          Min     Typ       Max        Min       Typ        Max      Unit
+ Output Voltage (TJ = 25°C)                                 VO           11.5     12       12.5       11.5       12        12.5     Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)            VO                                                                      Vdc
+  14.5 Vdc ≤ Vin ≤ 27 Vdc                                                 −       −         −         11.4       12        12.6
+  15.5 Vdc ≤ Vin ≤ 27 Vdc                                                11.4     12       12.6        −         −          −
+ Line Regulation, TJ = 25°C (Note 14)                     Regline                                                                    mV
+   14.5 Vdc ≤ Vin ≤ 30 Vdc                                                −       7.5       240        −        3.8        24
+   16 Vdc ≤ Vin ≤ 22 Vdc                                                  −       2.2       120        −        0.3        24
+   14.8 Vdc ≤ Vin ≤ 27 Vdc, IO = 1.0 A                                    −        −         −         −         −         48
+ Load Regulation, TJ = 25°C (Note 14)                    Regload                                                                     mV
+   5.0 mA ≤ IO ≤ 1.5 A                                                    −       1.6       240        −        8.1        60
+ Quiescent Current                                          IB            −       3.4       8.0        −        3.4        6.5       mA
+ Quiescent Current Change                                  DIB                                                                       mA
+  14.5 Vdc ≤ Vin ≤ 30 Vdc, IO = 1.0 A, TJ = 25°C                          −        −         −         −         −         0.7
+  15 Vdc ≤ Vin ≤ 30 Vdc                                                   −        −        1.0        −         −         0.8
+  5.0 mA ≤ IO ≤ 1.0 A                                                     −        −        0.5        −         −         0.5
+ Ripple Rejection                                           RR                                                                       dB
+   15 Vdc ≤ Vin ≤ 25 Vdc, f = 120 Hz                                      −       60         −         55        60         −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                 VI − VO          −       2.0        −         −        2.0         −       Vdc
+ Output Noise Voltage (TA = 25°C)                           Vn                                                                     mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                     −       10         −         −         10         −
+ Output Resistance f = 1.0 kHz                              rO            −       1.1        −         −        1.1         −        mW
+ Short Circuit Current Limit (TA = 25°C)                    ISC                                                                       A
+   Vin = 35 Vdc                                                           −       0.2        −         −        0.2         −
+ Peak Output Current (TJ = 25°C)                           Imax           −       2.2        −         −        2.2         −         A
+ Average Temperature Coefficient of Output Voltage        TCVO            −      −0.8        −         −        −0.8        −      mV/°C
+13. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+14. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                     9                                                 Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 19 V, IO = 1.0 A, TJ = Tlow to 125°C (Note 15), unless otherwise noted)
+                                                                                      MC7812AB/MC7812AC/NCV7812AB
+                         Characteristic                               Symbol            Min            Typ            Max           Unit
+ Output Voltage (TJ = 25°C)                                               VO           11.75            12            12.25         Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)                          VO                                                        Vdc
+  14.8 Vdc ≤ Vin ≤ 27 Vdc                                                               11.5            12            12.5
+ Line Regulation (Note 16)                                             Regline                                                      mV
+   14.8 Vdc ≤ Vin ≤ 30 Vdc, IO = 500 mA                                                  −              3.8            18
+   16 Vdc ≤ Vin ≤ 22 Vdc, IO = 1.0 A                                                     −              2.2            20
+   14.5 Vdc ≤ Vin ≤ 27 Vdc, TJ = 25°C                                                    −              6.0            120
+ Load Regulation (Note 16)                                            Regload                                                       mV
+   5.0 mA ≤ IO ≤ 1.5 A, TJ = 25°C                                                        −               −             25
+   5.0 mA ≤ IO ≤ 1.0 A                                                                   −               −             25
+ Quiescent Current                                                        IB             −              3.4            6.0          mA
+ Quiescent Current Change                                                DIB                                                        mA
+  15 Vdc ≤ Vin ≤ 30 Vdc, IO = 500 mA                                                     −               −             0.8
+  14.8 Vdc ≤ Vin ≤ 27 Vdc, TJ = 25°C                                                     −               −             0.8
+  5.0 mA ≤ IO ≤ 1.0 A, TJ = 25°C                                                         −               −             0.5
+ Ripple Rejection                                                        RR                                                         dB
+   15 Vdc ≤ Vin ≤ 25 Vdc, f = 120 Hz, IO = 500 mA                                        55             60              −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                              VI − VO            −              2.0             −           Vdc
+ Output Noise Voltage (TA = 25°C)                                         Vn                                                       mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                                    −              10              −
+ Output Resistance (f = 1.0 kHz)                                          rO             −              1.1             −           mW
+ Short Circuit Current Limit (TA = 25°C)                                 ISC                                                         A
+   Vin = 35 Vdc                                                                          −              0.2             −
+ Peak Output Current (TJ = 25°C)                                         Imax            −              2.2             −            A
+ Average Temperature Coefficient of Output Voltage                       TCVO            −             −0.8             −          mV/°C
+15. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+16. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                             Share Feedback
+                                                                    10                                                Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 23 V, IO = 500 mA, TJ = Tlow to 125°C (Note 17), unless otherwise noted)
+                                                                          MC7815B/NCV7815B                   MC7815C
+                     Characteristic                      Symbol          Min     Typ       Max        Min       Typ        Max      Unit
+ Output Voltage (TJ = 25°C)                                 VO           14.4     15       15.6       14.4       15        15.6     Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)            VO                                                                      Vdc
+  17.5 Vdc ≤ Vin ≤ 30 Vdc                                               −         −          −       14.25       15       15.75
+  18.5 Vdc ≤ Vin ≤ 30 Vdc                                             14.25       15       15.75       −         −          −
+ Line Regulation, TJ = 25°C (Note 18)                     Regline                                                                    mV
+   17.9 Vdc ≤ Vin ≤ 30 Vdc                                                −       8.5       300        −        8.5        30
+   20 Vdc ≤ Vin ≤ 26 Vdc                                                  −       3.0       150        −        3.0        28
+ Load Regulation, TJ = 25°C (Note 18)                    Regload                                                                     mV
+   5.0 mA ≤ IO ≤ 1.5 A                                                    −       1.8       300        −        1.8        55
+ Quiescent Current                                          IB            −       3.5       8.0        −        3.5        6.5       mA
+ Quiescent Current Change                                  DIB                                                                       mA
+  17.5 Vdc ≤ Vin ≤ 30 Vdc                                                 −        −         −         −         −         0.8
+  17.5 Vdc ≤ Vin ≤ 30 Vdc, IO = 1.0 A, TJ = 25°C                          −        −        1.0        −         −         0.7
+  5.0 mA ≤ IO ≤ 1.0 A                                                     −        −        0.5        −         −         0.5
+ Ripple Rejection                                           RR                                                                       dB
+   18.5 Vdc ≤ Vin ≤ 28.5 Vdc, f = 120 Hz                                  −       58         −         54        58         −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                  VI − VO         −       2.0        −         −        2.0         −       Vdc
+ Output Noise Voltage (TA = 25°C)                           Vn                                                                     mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                     −       10         −         −         10         −
+ Output Resistance f = 1.0 kHz                              rO            −       1.2        −         −        1.2         −        mW
+ Short Circuit Current Limit (TA = 25°C)                    ISC                                                                       A
+   Vin = 35 Vdc                                                           −       0.2        −         −        0.2         −
+ Peak Output Current (TJ = 25°C)                           Imax           −       2.2        −         −        2.2         −         A
+ Average Temperature Coefficient of Output Voltage        TCVO            −      −1.0        −         −        −1.0        −      mV/°C
+17. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+18. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                    11                                                 Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 23 V, IO = 1.0 A, TJ = Tlow to 125°C (Note 19), unless otherwise noted)
+                                                                                               MC7815AB/MC7815AC
+                          Characteristic                                 Symbol         Min            Typ            Max           Unit
+ Output Voltage (TJ = 25°C)                                                VO           14.7            15            15.3          Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)                           VO                                                       Vdc
+  17.9 Vdc ≤ Vin ≤ 30 Vdc                                                               14.4            15            15.6
+ Line Regulation (Note 20)                                               Regline                                                    mV
+   17.9 Vdc ≤ Vin ≤ 30 Vdc, IO = 500 mA                                                  −              8.5            20
+   20 Vdc ≤ Vin ≤ 26 Vdc                                                                 −              3.0            22
+   17.5 Vdc ≤ Vin ≤ 30 Vdc, IO = 1.0 A, TJ = 25°C                                        −              7.0            20
+ Load Regulation (Note 20)                                               Regload                                                    mV
+   5.0 mA ≤ IO ≤ 1.5 A, TJ = 25°C                                                        −              1.8            25
+   5.0 mA ≤ IO ≤ 1.0 A                                                                   −              1.5            25
+   250 mA ≤ IO ≤ 750 mA                                                                  −              1.2            15
+ Quiescent Current                                                         IB            −              3.5            6.0          mA
+ Quiescent Current Change                                                 DIB                                                       mA
+  17.5 Vdc ≤ Vin ≤ 30 Vdc, IO = 500 mA                                                   −               −             0.8
+  17.5 Vdc ≤ Vin ≤ 30 Vdc, IO = 1.0 A, TJ = 25°C                                         −               −             0.8
+  5.0 mA ≤ IO ≤ 1.0 A                                                                    −               −             0.5
+ Ripple Rejection                                                          RR                                                       dB
+   18.5 Vdc ≤ Vin ≤ 28.5 Vdc, f = 120 Hz, IO = 500 mA                                    60             80              −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                                 VI − VO         −              2.0             −           Vdc
+ Output Noise Voltage (TA = 25°C)                                          Vn                                                      mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                                    −              10              −
+ Output Resistance f = 1.0 kHz                                             rO            −              1.2             −           mW
+ Short Circuit Current Limit (TA = 25°C)                                   ISC                                                       A
+   Vin = 35 Vdc                                                                          −              0.2             −
+ Peak Output Current (TJ = 25°C)                                          Imax           −              2.2             −            A
+ Average Temperature Coefficient of Output Voltage                       TCVO            −             −1.0             −          mV/°C
+19. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+20. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                             Share Feedback
+                                                                    12                                                Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 27 V, IO = 500 mA, TJ = Tlow to 125°C (Note 21), unless otherwise noted)
+                                                                                MC7818B                      MC7818C
+                     Characteristic                      Symbol          Min      Typ      Max        Min       Typ        Max      Unit
+ Output Voltage (TJ = 25°C)                                 VO           17.3     18       18.7       17.3       18        18.7     Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)            VO                                                                      Vdc
+  21 Vdc ≤ Vin ≤ 33 Vdc                                                   −       −         −         17.1       18        18.9
+  22 Vdc ≤ Vin ≤ 33 Vdc                                                  17.1     18       18.9        −         −          −
+ Line Regulation, (Note 22)                               Regline                                                                    mV
+   21 Vdc ≤ Vin ≤ 33 Vdc                                                  −       9.5       360        −        9.5        50
+   24 Vdc ≤ Vin ≤ 30 Vdc                                                  −       3.2       180        −        3.2        25
+ Load Regulation, (Note 22)                              Regload                                                                     mV
+   5.0 mA ≤ IO ≤ 1.5 A                                                    −       2.0       360        −        2.0        55
+ Quiescent Current                                          IB            −       3.5       8.0        −        3.5        6.5       mA
+ Quiescent Current Change                                  DIB                                                                       mA
+  21 Vdc ≤ Vin ≤ 33 Vdc                                                   −        −         −         −         −         1.0
+  5.0 mA ≤ IO ≤ 1.0 A                                                     −        −        0.5        −         −         0.5
+ Ripple Rejection                                           RR                                                                       dB
+ 22 Vdc ≤ Vin ≤ 33 Vdc, f = 120 Hz                                        −       57         −         53        57         −
+
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                 ViI − VO         −       2.0        −         −        2.0         −       Vdc
+ Output Noise Voltage (TA = 25°C)                           Vn                                                                     mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                     −       10         −         −         10         −
+ Output Resistance f = 1.0 kHz                              rO            −       1.3        −         −        1.3         −        mW
+ Short Circuit Current Limit (TA = 25°C)                    ISC                                                                       A
+   Vin = 35 Vdc                                                           −       0.2        −         −        0.2         −
+ Peak Output Current (TJ = 25°C)                           Imax           −       2.2        −         −        2.2         −         A
+ Average Temperature Coefficient of Output Voltage        TCVO            −      −1.5        −         −        −1.5        −      mV/°C
+21. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+22. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                    13                                                 Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 27 V, IO = 1.0 A, TJ = Tlow to 125°C (Note 23), unless otherwise noted)
+                                                                                                       MC7818AC
+                              Characteristic                                 Symbol           Min          Typ          Max         Unit
+ Output Voltage (TJ = 25°C)                                                     VO           17.64          18         18.36        Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)                                VO                                                  Vdc
+  21 Vdc ≤ Vin ≤ 33 Vdc                                                                       17.3          18          18.7
+ Line Regulation (Note 24)                                                    Regline                                               mV
+   21 Vdc ≤ Vin ≤ 33 Vdc, IO = 500 mA                                                           −          9.5           22
+   24 Vdc ≤ Vin ≤ 30 Vdc, IO = 1.0 A                                                            −          3.2           25
+   24 Vdc ≤ Vin ≤ 30 Vdc, IO = 1.0 A, TJ = 25°C                                                 −          3.2          10.5
+   20.6 Vdc ≤ Vin ≤ 33 Vdc, IO = 1.0 A, TJ = 25°C                                               −          8.0           22
+ Load Regulation (Note 24)                                                    Regload                                               mV
+   5.0 mA ≤ IO ≤ 1.5 A, TJ = 25°C                                                               −          2.0           25
+   5.0 mA ≤ IO ≤ 1.0 A                                                                          −          1.8           25
+   250 mA ≤ IO ≤ 750 mA                                                                         −          1.5           15
+ Quiescent Current                                                               IB             −          3.5          6.0         mA
+ Quiescent Current Change                                                       DIB                                                 mA
+  21 Vdc ≤ Vin ≤ 33 Vdc, IO = 500 mA                                                            −           −           0.8
+  21.5 Vdc ≤ Vin ≤ 30 Vdc, TJ = 25°C                                                            −           −           0.8
+  5.0 mA ≤ IO ≤ 1.0 A                                                                           −           −           0.5
+ Ripple Rejection                                                               RR                                                  dB
+   22 Vdc ≤ Vin ≤ 32 Vdc, f = 120 Hz, IO = 500 mA                                              53           57           −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                                      VI − VO           −          2.0           −          Vdc
+ Output Noise Voltage (TA = 25°C)                                               Vn                                                 mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                                           −           10           −
+ Output Resistance f = 1.0 kHz                                                  rO              −          1.3           −          mW
+ Short Circuit Current Limit (TA = 25°C)                                        ISC                                                  A
+   Vin = 35 Vdc                                                                                 −          0.2           −
+ Peak Output Current (TJ = 25°C)                                               Imax             −          2.2           −           A
+ Average Temperature Coefficient of Output Voltage                            TCVO              −          −1.5          −         mV/°C
+23. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+24. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                             Share Feedback
+                                                                    14                                                Your Opinion Matters
+                                       MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 33 V, IO = 500 mA, TJ = Tlow to 125°C (Note 25), unless otherwise noted)
+                                                                                MC7824B                      MC7824C
+                     Characteristic                      Symbol          Min      Typ      Max        Min       Typ        Max      Unit
+ Output Voltage (TJ = 25°C)                                 VO           23       24        25         23        24        25       Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)            VO                                                                      Vdc
+  27 Vdc ≤ Vin ≤ 38 Vdc                                                   −       −         −         22.8       24        25.2
+  28 Vdc ≤ Vin ≤ 38 Vdc                                                  22.8     24       25.2        −         −          −
+ Line Regulation, (Note 26)                               Regline                                                                    mV
+   27 Vdc ≤ Vin ≤ 38 Vdc                                                  −       11.5      480        −        2.7        60
+   30 Vdc ≤ Vin ≤ 36 Vdc                                                  −        3.8      240        −        2.7        48
+ Load Regulation, (Note 26)                              Regload                                                                     mV
+   5.0 mA ≤ IO ≤ 1.5 A                                                    −       2.1       480        −        4.4        65
+ Quiescent Current                                          IB            −       3.6       8.0        −        3.6        6.5       mA
+ Quiescent Current Change                                  DIB                                                                       mA
+  27 Vdc ≤ Vin ≤ 38 Vdc                                                   −        −         −         −         −         1.0
+  5.0 mA ≤ IO ≤ 1.0 A                                                     −        −        0.5        −         −         0.5
+ Ripple Rejection                                           RR                                                                       dB
+   28 Vdc ≤ Vin ≤ 38 Vdc, f = 120 Hz                                      −       54         −         50        54         −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                  VI − VO         −       2.0        −         −        2.0         −       Vdc
+ Output Noise Voltage (TA = 25°C)                           Vn                                                                     mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                     −       10         −         −         10         −
+ Output Resistance f = 1.0 kHz                              rO            −       1.4        −         −        1.4         −        mW
+ Short Circuit Current Limit (TA = 25°C)                    ISC                                                                       A
+   Vin = 35 Vdc                                                           −       0.2        −         −        0.2         −
+ Peak Output Current (TJ = 25°C)                           Imax           −       2.2        −         −        2.2         −         A
+ Average Temperature Coefficient of Output Voltage        TCVO            −      −2.0        −         −        −2.0        −      mV/°C
+25. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+26. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                    15                                                 Your Opinion Matters
+                                      MC7800, MC7800A, MC7800AE, NCV7800
+
+ ELECTRICAL CHARACTERISTICS (Vin = 33 V, IO = 1.0 A, TJ = Tlow to 125°C (Note 27), unless otherwise noted)
+                                                                                                       MC7824AC
+                              Characteristic                                 Symbol           Min          Typ          Max         Unit
+ Output Voltage (TJ = 25°C)                                                     VO            23.5          24          24.5        Vdc
+ Output Voltage (5.0 mA ≤ IO ≤ 1.0 A, PD ≤ 15 W)                                VO                                                  Vdc
+  27.3 Vdc ≤ Vin ≤ 38 Vdc                                                                     23.2          24          25.8
+ Line Regulation (Note 28)                                                    Regline                                               mV
+   27 Vdc ≤ Vin ≤ 38 Vdc, IO = 500 mA                                                           −          11.5          25
+   30 Vdc ≤ Vin ≤ 36 Vdc, IO = 1.0 A                                                            −           3.8          28
+   30 Vdc ≤ Vin ≤ 36 Vdc, TJ = 25°C                                                             −           3.8          12
+   26.7 Vdc ≤ Vin ≤ 38 Vdc, IO = 1.0 A, TJ = 25°C                                               −           10           25
+ Load Regulation (Note 28)                                                    Regload                                               mV
+   5.0 mA ≤ IO ≤ 1.5 A, TJ = 25°C                                                               −          2.1           15
+   5.0 mA ≤ IO ≤ 1.0 A                                                                          −          2.0           25
+   250 mA ≤ IO ≤ 750 mA                                                                         −          1.8           15
+ Quiescent Current                                                               IB             −          3.6          6.0         mA
+ Quiescent Current Change                                                       DIB                                                 mA
+  27.3 Vdc ≤ Vin ≤ 38 Vdc, IO = 500 mA                                                          −           −           0.8
+  27 Vdc ≤ Vin ≤ 38 Vdc, TJ = 25°C                                                              −           −           0.8
+  5.0 mA ≤ IO ≤ 1.0 A                                                                           −           −           0.5
+ Ripple Rejection                                                               RR                                                  dB
+   28 Vdc ≤ Vin ≤ 38 Vdc, f = 120 Hz, IO = 500 mA                                              45           54           −
+ Dropout Voltage (IO = 1.0 A, TJ = 25°C)                                      VI − VO           −          2.0           −          Vdc
+ Output Noise Voltage (TA = 25°C)                                               Vn                                                 mV/VO
+  10 Hz ≤ f ≤ 100 kHz                                                                           −           10           −
+ Output Resistance (f = 1.0 kHz)                                                rO              −          1.4           −          mW
+ Short Circuit Current Limit (TA = 25°C)                                        ISC                                                  A
+   Vin = 35 Vdc                                                                                 −          0.2           −
+ Peak Output Current (TJ = 25°C)                                               Imax             −          2.2           −           A
+ Average Temperature Coefficient of Output Voltage                            TCVO              −          −2.0          −         mV/°C
+27. Tlow = 0°C for MC78XXC, MC78XXAC,
+         = *40°C for NCV78XX, MC78XXB, MC78XXAB, and MC78XXAEB
+28. Load and line regulation are specified at constant junction temperature. Changes in VO due to heating effects must be taken into account
+    separately. Pulse testing with low duty cycle is used.
+
+
+
+
+                                                           www.onsemi.com                                             Share Feedback
+                                                                    16                                                Your Opinion Matters
+                                                                                            MC7800, MC7800A, MC7800AE, NCV7800
+
+                            3.0                                                                                                                                                 80
+                                                                                               TJ = -40°C
+                            2.5
+
+
+
+
+                                                                                                                                                   RR, RIPPLE REJECTION (dB)
+I O, OUTPUT CURRENT (A)
+                                                                                                          TJ = 0°C
+                                                                                                                                                                                70
+                            2.0                                                                                       TJ = 25°C                                                                                                 f = 120 Hz
+                                                                                                                                                                                        PART #  Vin                           IO = 20 mA
+                                                                                                                                                                                        MC7805C= 10 V                          DVin = 1.0 V(RMS)
+                            1.5                                                                                                                                                 60      MC7806C= 11 V
+                                                      TJ = 85°C                                                                                                                         MC7808C= 14 V
+                            1.0                                                                                                                                                         MC7812C= 19 V
+                                                                                                                                                                                50      MC7815C= 23 V
+                                                                                   TJ = 125°C                                                                                           MC7818C= 27 V
+                            0.5                                                                                                                                                         MC7824C= 33 V
+
+                             0                                                                                                                                                  40
+                              4.0    6.0   8.0   10      12                            15      20     25         30      35        40                                            4.0     6.0     8.0     10      12   14   16     18     20    22    24
+                              Vin−Vout, INPUT/OUTPUT VOLTAGE DIFFERENTIAL (V)                                                                                                                           VO, OUTPUT VOLTAGE (V)
+
+                               Figure 2. Peak Output Current as a Function of                                                                                                           Figure 3. Ripple Rejection as a Function of
+                             Input/Output Differential Voltage (MC78XXC, AC, B)                                                                                                            Output Voltages (MC78XXC, AC, B)
+
+
+
+                            80
+
+
+
+
+RR, RIPPLE REJECTION (dB)
+                                                                                                                                                                                                                                 Vin = 20 V
+
+
+
+
+                                                                                                                                              VO, OUTPUT VOLTAGE (V)
+                            70                                                                                                                                                 5.0
+                                                                                                                                                                                                                                 IO = 5.0 mA
+                                                         MC78XXB, C, AC
+                            60
+                                                        Vin = 8.0 V to 18 V
+                                                        IO = 500 mA
+                            50                          f = 120 Hz                                                                                                             4.9
+                                                        TA = 25°C
+
+                            40
+
+                            30                                                                                                                                                 4.8
+                              0.01                0.1                                               1.0                            10                                             -60          -20        20          60        100      140        180
+                                                  f, FREQUENCY (kHz)                                                                                                                             TJ, JUNCTION TEMPERATURE (°C)
+
+                                     Figure 4. Ripple Rejection as a Function of                                                                                                        Figure 5. Output Voltage as a Function of
+                                           Frequency (MC78XXC, AC, B)                                                                                                                   Junction Temperature (MC7805C, AC, B)
+
+                                                                                        8.20
+                                                                                                Vin = 14 V
+                                                                                        8.15
+                                                                                                IO = 1.0 mA
+
+
+
+
+                                                              VO, OUTPUT VOLTAGE (V)
+                                                                                        8.10
+
+                                                                                        8.05
+
+                                                                                        8.00
+
+                                                                                        7.95
+
+                                                                                        7.90
+
+                                                                                        7.85
+
+                                                                                        7.80
+                                                                                           -40 -20           0         20     40        60      80                              100 120 140            160 180
+                                                                                                                      TJ, JUNCTION TEMPERATURE (5C)
+                                                                                                    Figure 6. Output Voltage as a Function of
+                                                                                                       Junction Temperature (MC7808AE)
+
+
+
+
+                                                                                                                            www.onsemi.com                                                                                      Share Feedback
+                                                                                                                                         17                                                                                     Your Opinion Matters
+                                                                MC7800, MC7800A, MC7800AE, NCV7800
+
+                              10                                                                                             6.0
+                                                                                                                                                                         Vin = 10 V
+
+
+
+
+                         Ω
+                                                                                               IB , QUIESCENT CURRENT (mA)
+                              5.0                                                                                                                                        VO = 5.0 V
+                                            f = 120 Hz                                                                       4.0                                         IL = 20 mA
+
+
+
+
+Z O , OUTPUT IMPEDANCE (m)
+                              3.0           IO = 500 mA
+                              2.0           CL = 0 mF
+                                                                                                                             3.0
+                              1.0
+                                                                                                                             2.0
+                              0.5
+                              0.3
+                                                                                                                             1.0
+                              0.2
+
+                              0.1                                                                                             0
+                                 4.0         8.0          12        16       20      24                                       -75     -50   -25     0     25     50       75     100   125
+                                                    VO, OUTPUT VOLTAGE (V)                                                                   TJ, JUNCTION TEMPERATURE (°C)
+
+                                       Figure 7. Output Impedance as a Function of                                                  Figure 8. Quiescent Current as a Function of
+                                            Output Voltage (MC78XXC, AC, B)                                                               Temperature (MC78XXC, AC, B)
+
+
+
+
+                                                                                  www.onsemi.com                                                                      Share Feedback
+                                                                                          18                                                                          Your Opinion Matters
+                                                  MC7800, MC7800A, MC7800AE, NCV7800
+
+                                                                  APPLICATIONS INFORMATION
+
+Design Considerations                                                                      wire lengths, or if the output load capacitance is large. An
+  The MC7800 Series of fixed voltage regulators are                                        input bypass capacitor should be selected to provide good
+designed with Thermal Overload Protection that shuts down                                  high−frequency characteristics to insure stable operation
+the circuit when subjected to an excessive power overload                                  under all load conditions. A 0.33 mF or larger tantalum,
+condition, Internal Short Circuit Protection that limits the                               mylar, or other capacitor having low internal impedance at
+maximum current the circuit will pass, and Output Transistor                               high frequencies should be chosen. The bypass capacitor
+Safe−Area Compensation that reduces the output short circuit                               should be mounted with the shortest possible leads directly
+current as the voltage across the pass transistor is increased.                            across the regulators input terminals. Normally good
+  In many low current applications, compensation                                           construction techniques should be used to minimize ground
+capacitors are not required. However, it is recommended                                    loops and lead resistance drops since the regulator has no
+that the regulator input be bypassed with a capacitor if the                               external sense lead.
+regulator is connected to the power supply filter with long
+
+
+
+
+         Input                   MC7805
+                                                                                                                                                                   Output
+         0.33 mF                                            R                                                   MC7805
+                                                                Constant                    Input
+                                                                Current to
+                                                                Grounded
+                                                       IO       Load                                                                7        2
+                                                                                                        0.33 mF              6                                        0.1 mF
+  The MC7800 regulators can also be used as a current source when                                                                            3
+                                                                                                                                                           10 k
+  connected as above. In order to minimize dissipation the MC7805C is                                        1.0 k                 4
+  chosen in this application. Resistor R determines the current as follows:                                                              MC1741G
+
+                                   5.0V
+                               I +       )I
+                                O    R      B
+                                                                                                                           VO = 7.0 V to 20 V
+                                                                                                                            VIN = VO ≥ 2.0 V
+                   IB ^ 3.2 mA over line and load changes.
+                                                                                              The addition of an operational amplifier allows adjustment to higher or
+  For example, a 1.0 A current source would require R to be a 5.0 W,                          intermediate values while retaining regulation characteristics. The
+  10 W resistor and the output voltage compliance would be the input                          minimum voltage obtainable with this arrangement is 2.0 V greater than the
+  voltage less 7.0 V.                                                                         regulator voltage.
+
+
+                    Figure 9. Current Regulator                                                      Figure 10. Adjustable Output Regulator
+
+
+                                                                                                                                 MJ2955
+     RSource       MJ2955 or Equiv.                                                           RSource                  RSC       or Equiv.
+
+ Input                                                                                     Input
+                                      0.33 mF                                                                                                    0.33 mF
+
+                     R
+                                          MC78XX                             Output                                  2N6049
+                                                                                                                     or Equiv.
+                                                                                                            R
+                                                                                                                                                 MC78XX
+   ≥ 10 mF           1.0 mF                                          1.0 mF                                                                                           Output
+                                                                                             ≥ 10 mF                    1.0 mF
+
+
+                 XX = 2 digits of type number indicating voltage.                                               XX = 2 digits of type number indicating voltage.
+
+  The MC7800 series can be current boosted with a PNP transistor. The                         The circuit of Figure 11 can be modified to provide supply protection
+  MJ2955 provides current to 5.0 A. Resistor R in conjunction with the VBE                    against short circuits by adding a short circuit sense resistor, RSC, and an
+  of the PNP determines when the pass transistor begins conducting; this                      additional PNP transistor. The current sensing PNP must be able to handle
+  circuit is not short circuit proof. Input/output differential voltage minimum is            the short circuit current of the three-terminal regulator. Therefore, a
+  increased by VBE of the pass transistor.                                                    four-ampere plastic power transistor is specified.
+
+
+             Figure 11. Current Boost Regulator                                                          Figure 12. Short Circuit Protection
+
+
+
+
+                                                                                www.onsemi.com                                                      Share Feedback
+                                                                                      19                                                            Your Opinion Matters
+                                                                                                              MC7800, MC7800A, MC7800AE, NCV7800
+
+                             20                                                                                                                                                                          2.5
+                                                                                                                                qJC = 5°C/W                                                                          IO = 1.0 A
+
+
+
+                                                                                                                                                                     Vin - Vout , INPUT-OUTPUT VOLTAGE
+                                                                                                                                qJA = 65°C/W                                                                    IO = 500 mA
+                             16                   qHS = 0°C/W                                                                   TJ(max) = 150°C                                                          2.0
+                                                                                                                                                                                                                IO = 200 mA
+
+
+
+
+PD , POWER DISSIPATION (W)
+                             12                                                qHS = 5°C/W                                                                                                               1.5        IO = 20 mA
+
+                                                                                                                                                                                                                     IO = 0 mA
+                             8.0                   qHS = 15°C/W                                                                                                                                          1.0
+
+
+                                                                                                                                                                              DIFFERENTIAL (V)
+                             4.0                                                                                                                                                                         0.5                             DVO = 2% of VO
+                                                  No Heatsink
+                                                                                                                                                                                                                                         - - - Extended Curve for MC78XXB
+                              0                                                                                                                                                                           0
+                              -50      -25    0       25                                50                                 75     100          125         150                                             -75              -50    -25          0                                        25       50      75     100   125
+                                             TA, AMBIENT TEMPERATURE (°C)                                                                                                                                                          TJ, JUNCTION TEMPERATURE (°C)
+
+                                   Figure 13. Worst Case Power Dissipation versus                                                                                                                          Figure 14. Input Output Differential as a Function
+                                          Ambient Temperature (Case 221A)                                                                                                                                     of Junction Temperature (MC78XXC, AC, B)
+
+
+
+                                                                                                                  80                                                                                                                           3.5
+
+
+
+
+                                                                  R θ JA, THERMAL RESISTANCE                                                                                                                                                         PD, MAXIMUM POWER DISSIPATION (W)
+                                                                                                                                                                  PD(max) for TA = 50°C
+                                                                                                                  70              Free Air                                                                                                     3.0
+
+
+
+
+                                                                                         JUNCTION‐TO‐AIR (°C/W)
+                                                                                                                                  Mounted
+
+
+
+                                                                                                                                                                                                                     ÎÎÎÎ
+                                                                                                                                  Vertically                                                                            2.0 oz. Copper
+                                                                                                                  60                                                                                                                           2.5
+                                                                                                                                                                                                                                L
+
+                                                                                                                  50                                      Minimum
+                                                                                                                                                          Size Pad                                                  LÎÎÎÎ
+                                                                                                                                                                                                                     ÎÎÎÎ
+                                                                                                                                                                                                                                               2.0
+
+
+                                                                                                                  40
+                                                                                                                                                                 RqJA                                                ÎÎÎÎ                      1.5
+
+
+                                                                                                                  30                                                                                                                        1.0
+                                                                                                                       0           5.0               10          15                                        20                 25          30
+                                                                                                                                               L, LENGTH OF COPPER (mm)
+
+                                                                                                                   Figure 15. D2PAK Thermal Resistance and Maximum
+                                                                                                                     Power Dissipation versus P.C.B. Copper Length
+
+
+
+
+                                                                                                            100                                                                                                                                2.4
+
+
+
+
+                                                                                                                                                                                                                                                              PD, MAXIMUM POWER DISSIPATION (W)
+                                                                                                                                                                 PD(max) for TA = 50°C
+                                                                                                                                Free Air
+
+
+
+
+                                                           R θ JA, THERMAL RESISTANCE
+                                                                                                                  90            Mounted                                                                                                        2.0
+
+
+
+
+                                                                                  JUNCTION-TO-AIR ( °C/W)
+                                                                                                                                                                                                                     ÎÎÎÎ
+                                                                                                                                Vertically
+                                                                                                                                                                                                                        2.0 oz. Copper
+                                                                                                                  80                                                                                                            L              1.6
+                                                                                                                                         Minimum
+                                                                                                                                                                                                                     ÎÎÎÎ
+                                                                                                                                                                                                                     ÎÎÎÎ
+                                                                                                                  70                     Size Pad                                                                                              1.2
+                                                                                                                                                                                                                        L
+
+                                                                                                                  60
+
+                                                                                                                  50
+                                                                                                                                                                                                                     ÎÎÎÎ                      0.8
+
+                                                                                                                                                                                                                                               0.4
+                                                                                                                                                                                              RqJA
+                                                                                                                  40                                                                                                                           0
+                                                                                                                       0           5.0               10          15                                            20             25          30
+                                                                                                                                               L, LENGTH OF COPPER (mm)
+
+                                                                                                                   Figure 16. DPAK Thermal Resistance and Maximum
+                                                                                                                     Power Dissipation versus P.C.B. Copper Length
+
+
+
+
+                                                                                                                                                 www.onsemi.com                                                                                                                                        Share Feedback
+                                                                                                                                                                 20                                                                                                                                    Your Opinion Matters
+                                     MC7800, MC7800A, MC7800AE, NCV7800
+
+                                                             DEFINITIONS
+  Line Regulation − The change in output voltage for a                      Quiescent Current − That part of the input current that is
+change in the input voltage. The measurement is made under                not delivered to the load.
+conditions of low dissipation or by using pulse techniques                  Output Noise Voltage − The rms ac voltage at the output,
+such that the average chip temperature is not significantly               with constant load and no input ripple, measured over a
+affected.                                                                 specified frequency range.
+  Load Regulation − The change in output voltage for a                      Long Term Stability − Output voltage stability under
+change in load current at constant chip temperature.                      accelerated life test conditions with the maximum rated
+  Maximum Power Dissipation − The maximum total                           voltage listed in the devices’ electrical characteristics and
+device dissipation for which the regulator will operate                   maximum power dissipation.
+within specifications.
+
+ORDERING INFORMATION
+                                                                      Operating
+              Device                     Nominal Voltage          Temperature Range               Package                  Shipping†
+ MC7805ABD2TR4G                                 5.0 V            TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+ NCV7805ABD2TR4G*                               5.0 V            TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+ MC7805ABTG                                     5.0 V            TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+ MC7805ACD2TG                                   5.0 V              TJ = 0°C to +125°C              D2PAK                  50 Units /Rail
+                                                                                                  (Pb−free)
+ MC7805ACD2TR4G                                 5.0 V              TJ = 0°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+ MC7805ACTG                                     5.0 V              TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+ MC7805BD2TG                                    5.0 V            TJ = −40°C to +125°C              D2PAK                  50 Units /Rail
+                                                                                                  (Pb−free)
+ MC7805BD2TR4G                                  5.0 V            TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+ MC7805BDTG                                     5.0 V            TJ = −40°C to +125°C               DPAK                  75 Units / Rail
+                                                                                                  (Pb−free)
+ MC7805BDTRKG                                   5.0 V            TJ = −40°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+ NCV7805BDTRKG*                                 5.0 V            TJ = −40°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+ MC7805BTG                                      5.0 V            TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+ NCV7805BTG*                                    5.0 V            TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+ NCV7805BD2TG*                                  5.0 V            TJ = −40°C to +125°C              D2PAK                  50 Units /Rail
+                                                                                                  (Pb−free)
+ NCV7805BD2TR4G*                                5.0 V            TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+ MC7805CD2TG                                    5.0 V              TJ = 0°C to +125°C              D2PAK                  50 Units /Rail
+                                                                                                  (Pb−free)
+ MC7805CD2TR4G                                  5.0 V              TJ = 0°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+ MC7805CDTG                                     5.0 V              TJ = 0°C to +125°C               DPAK                  75 Units / Rail
+                                                                                                  (Pb−free)
+†For information on tape and reel specifications, including part orientation and tape sizes, please refer to our Tape and Reel Packaging Spe-
+ cifications Brochure, BRD8011/D.
+*NCV devices: Tlow = −40°C, Thigh = +125°C. Guaranteed by design. NCV Prefix for Automotive and Other Applications Requiring Unique Site
+ and Control Change Requirements; AEC−Q100 Qualified and PPAP Capable.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                     21                                                Your Opinion Matters
+                                     MC7800, MC7800A, MC7800AE, NCV7800
+
+ORDERING INFORMATION (continued)
+                                                                      Operating
+              Device                     Nominal Voltage          Temperature Range               Package                  Shipping†
+MC7805CDTRKG                                    5.0 V              TJ = 0°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7805CTG                                       5.0 V              TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+NCV7808ABD2TR4G*                                8.0 V            TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7808AEBTG                                     8.0 V            TJ = −40°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+NCV7808BD2TR4G*                                 8.0 V            TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+NCV7808BDTG*                                    8.0 V            TJ = −40°C to +125°C               DPAK                  75 Units / Rail
+                                                                                                  (Pb−free)
+NCV7808BDTRKG*                                  8.0 V            TJ = −40°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+NCV7808BTG*                                     8.0 V            TJ = −40°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+MC7808CDTRKG                                    8.0 V              TJ = 0°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7808CTG                                       8.0 V              TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7809ABTG                                      9.0 V            TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+NCV7809BD2TR4G*                                 9.0 V            TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+NCV7809BTG*                                     9.0 V            TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7809CTG                                       9.0 V              TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7812ABD2TR4G                                  12 V             TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+NCV7812ABTG*                                    12 V             TJ = −40°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+MC7812ACD2TR4G                                  12 V               TJ = 0°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7812ACTG                                      12 V               TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7812BD2TR4G                                   12 V             TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+NCV7812BD2TR4G*                                 12 V             TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7812BDTG                                      12 V             TJ = −40°C to +125°C               DPAK                  75 Units / Rail
+                                                                                                  (Pb−free)
+MC7812BDTRKG                                    12 V             TJ = −40°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7812BTG                                       12 V             TJ = −40°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+NCV7812BTG*                                     12 V             TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+†For information on tape and reel specifications, including part orientation and tape sizes, please refer to our Tape and Reel Packaging Spe-
+ cifications Brochure, BRD8011/D.
+*NCV devices: Tlow = −40°C, Thigh = +125°C. Guaranteed by design. NCV Prefix for Automotive and Other Applications Requiring Unique Site
+ and Control Change Requirements; AEC−Q100 Qualified and PPAP Capable.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                     22                                                Your Opinion Matters
+                                     MC7800, MC7800A, MC7800AE, NCV7800
+
+ORDERING INFORMATION (continued)
+                                                                      Operating
+              Device                     Nominal Voltage          Temperature Range               Package                  Shipping†
+MC7812CD2TR4G                                   12 V               TJ = 0°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7812CDTRKG                                    12 V               TJ = 0°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7812CTG                                       12 V               TJ = 0°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+MC7815ABD2TR4G                                  15 V             TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7815ABTG                                      15 V             TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7815ACTG                                      15 V               TJ = 0°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+MC7815BD2TR4G                                   15 V             TJ = −40°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7815BDTRKG                                    15 V             TJ = −40°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7815BTG                                       15 V             TJ = −40°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+NCV7815BTG*                                     15 V             TJ = −40°C to +125°C              TO−220                 50 Units / Rail
+                                                                                                  (Pb−free)
+MC7815CD2TG                                     15 V               TJ = 0°C to +125°C              D2PAK                  50 Units /Rail
+                                                                                                  (Pb−free)
+MC7815CD2TR4G                                   15 V               TJ = 0°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7815CDTRKG                                    15 V               TJ = 0°C to +125°C               DPAK               2500 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7815CTG                                       15 V               TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7818BTG                                       18 V             TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7818CD2TR4G                                   18 V               TJ = 0°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7818CTG                                       18 V               TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7824ACTG                                      24 V               TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7824BTG                                       24 V             TJ = −40°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+MC7824CD2TR4G                                   24 V               TJ = 0°C to +125°C              D2PAK                800 / Tape & Reel
+                                                                                                  (Pb−free)
+MC7824CTG                                       24 V               TJ = 0°C to +125°C              TO−220                 50 Units /Rail
+                                                                                                  (Pb−free)
+†For information on tape and reel specifications, including part orientation and tape sizes, please refer to our Tape and Reel Packaging Spe-
+ cifications Brochure, BRD8011/D.
+*NCV devices: Tlow = −40°C, Thigh = +125°C. Guaranteed by design. NCV Prefix for Automotive and Other Applications Requiring Unique Site
+ and Control Change Requirements; AEC−Q100 Qualified and PPAP Capable.
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                     23                                                Your Opinion Matters
+                        MC7800, MC7800A, MC7800AE, NCV7800
+
+                                       MARKING DIAGRAMS
+
+
+
+      MC          MC          MC *
+ 78xxAEyT     78xxAyT      78xxyT                                             *
+AWLYWWG     AWLYWWG     AWLYWWG                   MC                     MC         78xxyG
+                                           78xxAyD2T               78xxyD2T         ALYWW
+                                           AWLYWWG                AWLYWWG
+
+
+
+             TO−220−3                                  D2PAK−3                     DPAK−3
+             T SUFFIX                                 D2T SUFFIX                  DT SUFFIX
+            CASE 221A                                  CASE 936                   CASE 369C
+
+                          *This marking diagram also applies to NCV78xx family.
+
+                                xx    = 05, 06, 08, 09, 12, 15, 18, or 24
+                                y     = B or C
+                                A     = Assembly Location
+                                WL, L = Wafer Lot
+                                Y     = Year
+                                WW = Work Week
+                                G     = Pb−Free Device
+
+
+
+
+                                          www.onsemi.com                          Share Feedback
+                                                   24                             Your Opinion Matters
+                                                                                                                    MECHANICAL CASE OUTLINE
+                                                                                                                                                   PACKAGE DIMENSIONS
+
+
+                                                                              TO−220, SINGLE GAUGE
+                                                                                   CASE 221AB
+                                                                                     ISSUE A
+                                                                                                                                                                DATE 16 NOV 2010
+
+
+                                                                                                                     NOTES:
+                                                                                                                      1. DIMENSIONING AND TOLERANCING PER ANSI Y14.5M, 1982.
+                                                                                                    SEATING
+                                                                                            −T−     PLANE
+                                                                                                                      2. CONTROLLING DIMENSION: INCHES.
+                                                                                                                      3. DIMENSION Z DEFINES A ZONE WHERE ALL BODY AND
+                                                                                                                         LEAD IRREGULARITIES ARE ALLOWED.
+                                        B                  F                           C                              4. PRODUCT SHIPPED PRIOR TO 2008 HAD DIMENSIONS
+                                                                          T     S                                        S = 0.045 - 0.055 INCHES (1.143 - 1.397 MM)
+    SCALE 1:1
+                                   4                                                                                                 INCHES       MILLIMETERS
+                                                                                                                           DIM    MIN     MAX      MIN   MAX
+                                                                                                                            A    0.570   0.620    14.48  15.75
+                   Q                                   A                                                                    B    0.380   0.405     9.66  10.28
+                                                                                                                            C    0.160   0.190     4.07   4.82
+                                   1 2 3                                  U                                                 D    0.025   0.035     0.64   0.88
+               H                                                                                                            F    0.142   0.147     3.61   3.73
+                                                                                                                            G    0.095   0.105     2.42   2.66
+                                                       K                                                                    H    0.110   0.155     2.80   3.93
+                    Z                                                                                                       J    0.018   0.025     0.46   0.64
+                                                                                                                            K    0.500   0.562    12.70  14.27
+                                                                                                                            L    0.045   0.060     1.15   1.52
+                                                                                                                            N    0.190   0.210     4.83   5.33
+                         L                                                      R                                           Q    0.100   0.120     2.54   3.04
+                                                                                                                            R    0.080   0.110     2.04   2.79
+                          V                                                     J                                           S    0.020   0.024    0.508   0.61
+                             G                                                                                              T    0.235   0.255     5.97   6.47
+                                                                                                                            U    0.000   0.050     0.00   1.27
+                                                   D                                                                        V    0.045     ---     1.15    ---
+                                                                                                                            Z      ---   0.080      ---   2.04
+                                        N
+
+
+
+                        STYLE 1:                               STYLE 2:                        STYLE 3:                       STYLE 4:
+                          PIN 1.       BASE                      PIN 1.   BASE                   PIN 1.   CATHODE               PIN 1.   MAIN TERMINAL 1
+                              2.       COLLECTOR                     2.   EMITTER                    2.   ANODE                     2.   MAIN TERMINAL 2
+                              3.       EMITTER                       3.   COLLECTOR                  3.   GATE                      3.   GATE
+                              4.       COLLECTOR                     4.   EMITTER                    4.   ANODE                     4.   MAIN TERMINAL 2
+
+                        STYLE 5:                               STYLE 6:                        STYLE 7:                       STYLE 8:
+                          PIN 1.       GATE                      PIN 1.   ANODE                  PIN 1.   CATHODE               PIN 1.   CATHODE
+                              2.       DRAIN                         2.   CATHODE                    2.   ANODE                     2.   ANODE
+                              3.       SOURCE                        3.   ANODE                      3.   CATHODE                   3.   EXTERNAL TRIP/DELAY
+                              4.       DRAIN                         4.   CATHODE                    4.   ANODE                     4.   ANODE
+
+                        STYLE 9:                               STYLE 10:                       STYLE 11:
+                          PIN 1.       GATE                      PIN 1. GATE                     PIN 1. DRAIN
+                              2.       COLLECTOR                     2. SOURCE                       2. SOURCE
+                              3.       EMITTER                       3. DRAIN                        3. GATE
+                              4.       COLLECTOR                     4. SOURCE                       4. SOURCE
+
+
+
+
+                                                                                           Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                            98AON23085D                                   Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+             DESCRIPTION:                    TO−220, SINGLE GAUGE                                                                                                      PAGE 1 OF 1
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+
+© Semiconductor Components Industries, LLC, 2006                                                                                                                       www.onsemi.com
+                                                                                                                   MECHANICAL CASE OUTLINE
+                                                                                                                                                   PACKAGE DIMENSIONS
+
+
+             4                                                       DPAK−3 6.10x6.54x2.28, 2.29P
+                                                                            CASE 369C
+                                                                              ISSUE L
+1 2
+   3                                                                                                                                                            DATE 24 AUG 2026
+SCALE 1:1
+
+
+
+
+                                                                                         Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                          98AON10527D                                   Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+             DESCRIPTION:                  DPAK−3 6.10x6.54x2.28, 2.29P                                                                                                PAGE 1 OF 2
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+© Semiconductor Components Industries, LLC, 2011                                                                                                                       www.onsemi.com
+                                                                     DPAK−3 6.10x6.54x2.28, 2.29P
+                                                                             CASE 369C
+                                                                              ISSUE L
+                                                                                                                                                                DATE 24 AUG 2026
+
+
+                                                                                   GENERIC
+                                                                               MARKING DIAGRAM*
+
+
+                                                                        XXXXXXG                        AYWW
+                                                                         ALYWW                         XXX
+                                                                                                       XXXXXG
+
+
+
+                                                                              IC                       Discrete
+
+                                                                          XXXXXX           = Device Code
+                                                                          A                = Assembly Location
+                                                                          L                = Wafer Lot
+                                                                          Y                = Year
+                                                                          WW               = Work Week
+                                                                          G                = Pb−Free Package
+                                                                 *This information is generic. Please refer to
+                                                                  device data sheet for actual part marking.
+                                                                  Pb−Free indicator, “G” or microdot “G”, may
+                                                                  or may not be present. Some products may
+                                                                  not follow the Generic Marking.
+
+
+
+
+                                   STYLE 1:                     STYLE 2:                STYLE 3:                   STYLE 4:                 STYLE 5:
+                                    PIN 1. BASE                  PIN 1. GATE             PIN 1. ANODE               PIN 1. CATHODE           PIN 1. GATE
+                                        2. COLLECTOR                 2. DRAIN                2. CATHODE                 2. ANODE                 2. ANODE
+                                        3. EMITTER                   3. SOURCE               3. ANODE                   3. GATE                  3. CATHODE
+                                        4. COLLECTOR                 4. DRAIN                4. CATHODE                 4. ANODE                 4. ANODE
+
+
+                                   STYLE 6:          STYLE 7:                   STYLE 8:                  STYLE 9:                STYLE 10:
+                                    PIN 1. MT1        PIN 1. GATE                PIN 1. N/C                PIN 1. ANODE            PIN 1. CATHODE
+                                        2. MT2            2. COLLECTOR               2. CATHODE                2. CATHODE              2. ANODE
+                                        3. GATE           3. EMITTER                 3. ANODE                  3. RESISTOR ADJUST      3. CATHODE
+                                        4. MT2            4. COLLECTOR               4. CATHODE                4. CATHODE              4. ANODE
+
+
+
+
+                                                                                         Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                          98AON10527D                                   Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+             DESCRIPTION:                  DPAK−3 6.10x6.54x2.28, 2.29P                                                                                                PAGE 2 OF 2
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+© Semiconductor Components Industries, LLC, 2011                                                                                                                       www.onsemi.com
+                                                                                                                   MECHANICAL CASE OUTLINE
+                                                                                                                                                   PACKAGE DIMENSIONS
+
+
+
+                                                                                       D2PAK
+                                                                                    CASE 936−03
+                                                                                      ISSUE E
+                                                                                                                                                                 DATE 29 SEP 2015
+ SCALE 1:1
+                                                                                                                                            NOTES:
+                                                                         T                                                          T        1. DIMENSIONING AND TOLERANCING PER ANSI
+                                                                                  TERMINAL 4                                                    Y14.5M, 1982.
+                                                    C                                                          C
+    K               A                                                                   U
+                                                                                                                                             2. CONTROLLING DIMENSION: INCHES.
+                                            OPTIONAL                    ED                             OPTIONAL                     ES       3. TAB CONTOUR OPTIONAL WITHIN DIMENSIONS
+                                                                                                                                                A AND K.
+                                            CHAMFER                                                    CHAMFER
+                                                                                                                                             4. DIMENSIONS U AND V ESTABLISH A MINIMUM
+                                  S                                                                                                             MOUNTING SURFACE FOR TERMINAL 4.
+                                                                             V                                                               5. DIMENSIONS A AND B DO NOT INCLUDE MOLD
+B                                                                                                                                               FLASH OR GATE PROTRUSIONS. MOLD FLASH
+                                       H   DETAIL C                                                  DETAIL C                                   AND GATE PROTRUSIONS NOT TO EXCEED
+                1   2   3                                                                                                                       0.025 (0.635) MAXIMUM.
+                                                                                                                                             6. SINGLE GAUGE DESIGN WILL BE SHIPPED AF­
+                                                                                                                                                TER FPCN EXPIRATION IN OCTOBER 2011.
+J                                                                                                                                                            INCHES         MILLIMETERS
+        F                                               SIDE VIEW             BOTTOM VIEW                          SIDE VIEW                      DIM     MIN      MAX       MIN      MAX
+                                                         DUAL GAUGE                                                SINGLE GAUGE                    A     0.386     0.403    9.804 10.236
+        G                                               CONSTRUCTION                                               CONSTRUCTION                    B     0.356     0.368    9.042     9.347
+                              2X D
+                                                                                                                                                   C     0.170     0.180    4.318     4.572
+
+            TOP VIEW                  0.010 (0.254) M T                                                                                            D     0.026     0.036    0.660     0.914
+                                                                                                                                                   ED    0.045     0.055    1.143     1.397
+                                                                                                                                                   ES    0.018     0.026    0.457     0.660
+                                                                                                                                                   F       0.051 REF          1.295 REF
+                                                                                                                                                   G       0.100 BSC          2.540 BSC
+                                                                                                                                                   H     0.539     0.579   13.691 14.707
+
+            N                                       T                                                                                              J       0.125 MAX          3.175 MAX
+                                               M                                                                                                   K       0.050 REF          1.270 REF
+                                                                                                                                                   L     0.000     0.010    0.000     0.254
+                                                                                                                                                   M     0.088     0.102    2.235     2.591
+                                                      SEATING                                                                                      N     0.018     0.026    0.457     0.660
+                              P            L          PLANE
+                                                                                                                                                   P     0.058     0.078    1.473     1.981
+                                                                                                                                                   R       0_        8_       0_        8_
+        R                   DETAIL C                                                     BOTTOM VIEW                                               S       0.116 REF          2.946 REF
+                                                                                    OPTIONAL CONSTRUCTIONS                                         U        0.200 MIN          5.080 MIN
+                                                                                                                                                   V        0.250 MIN          6.350 MIN
+
+                               RECOMMENDED                                                                                                        GENERIC
+                            SOLDERING FOOTPRINT*                                                                                              MARKING DIAGRAM*
+                                           10.490
+
+                                                                                                                                                         XXXXXXG
+                                                                                                                                                          ALYWW
+                                                                 8.380
+
+
+                    16.155
+                                                                                                                                         XXXXXX = Specific Device Code
+                                                                                                                                         A     = Assembly Location
+                                                                 2X                                                                      L     = Wafer Lot
+                                                                3.504
+                                                                                                                                         Y     = Year
+                                                                                                                                         WW    = Work Week
+                     2X 1.016                                                                                                            G     = Pb−Free Package
+                                           5.080                                                                                *This information is generic. Please refer to
+                                           PITCH         DIMENSIONS: MILLIMETERS                                                 device data sheet for actual part marking.
+ *For additional information on our Pb−Free strategy and soldering                                                               Pb−Free indicator, “G” or microdot “G”, may
+  details, please download the onsemi Soldering and Mounting                                                                     or may not be present. Some products may
+  Techniques Reference Manual, SOLDERRM/D.                                                                                       not follow the Generic Marking.
+
+
+
+
+                                                                                         Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                              98ASH01005A                               Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+                DESCRIPTION:                   D2PAK                                                                                                                       PAGE 1 OF 1
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+
+© Semiconductor Components Industries, LLC, 2019                                                                                                                           www.onsemi.com
+ onsemi,                , and other names, marks, and brands are registered and/or common law trademarks of Semiconductor Components Industries, LLC dba “onsemi” or its affiliates
+ and/or subsidiaries in the United States and/or other countries. onsemi owns the rights to a number of patents, trademarks, copyrights, trade secrets, and other intellectual property.
+ A listing of onsemi’s product/patent coverage may be accessed at www.onsemi.com/site/pdf/Patent−Marking.pdf. onsemi reserves the right to make changes at any time to any
+ products or information herein, without notice. The information herein is provided “as−is” and onsemi makes no warranty, representation or guarantee regarding the accuracy of the
+ information, product features, availability, functionality, or suitability of its products for any particular purpose, nor does onsemi assume any liability arising out of the application or use
+ of any product or circuit, and specifically disclaims any and all liability, including without limitation special, consequential or incidental damages. Buyer is responsible for its products
+ and applications using onsemi products, including compliance with all laws, regulations and safety requirements or standards, regardless of any support or applications information
+ provided by onsemi. “Typical” parameters which may be provided in onsemi data sheets and/or specifications can and do vary in different applications and actual performance may
+ vary over time. All operating parameters, including “Typicals” must be validated for each customer application by customer’s technical experts. onsemi does not convey any license
+ under any of its intellectual property rights nor the rights of others. onsemi products are not designed, intended, or authorized for use as a critical component in life support systems
+ or any FDA Class 3 medical devices or medical devices with a same or similar classification in a foreign jurisdiction or any devices intended for implantation in the human body. Should
+ Buyer purchase or use onsemi products for any such unintended or unauthorized application, Buyer shall indemnify and hold onsemi and its officers, employees, subsidiaries, affiliates,
+ and distributors harmless against all claims, costs, damages, and expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death
+ associated with such unintended or unauthorized use, even if such claim alleges that onsemi was negligent regarding the design or manufacture of the part. onsemi is an Equal
+ Opportunity/Affirmative Action Employer. This literature is subject to all applicable copyright laws and is not for resale in any manner.
+
+
+ADDITIONAL INFORMATION
+    TECHNICAL PUBLICATIONS:                                                                               ONLINE SUPPORT: www.onsemi.com/support
+    Technical Library: www.onsemi.com/design/resources/technical−documentation                            For additional information, please contact your local Sales Representative at
+    onsemi Website: www.onsemi.com                                                                        www.onsemi.com/support/sales
+
+
+
+
+
