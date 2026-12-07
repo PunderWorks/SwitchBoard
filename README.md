@@ -111,7 +111,7 @@ for a plated two-layer board from JLCPCB. Parts are still all through-hole, fitt
 and hand-soldered. Its `.stackup_sch` points at `../switchboard/stackup/board.kdl`, so both
 layouts sync from one circuit and the BOM above covers both.
 
-- 39.8 × 29.6 mm, two layers, 1 oz copper. Two unplated M3 holes, top left and bottom right,
+- 39.8 × 31.6 mm, two layers, 1 oz copper. Two unplated M3 holes, top left and bottom right,
   with copper kept 3.5 mm from each center.
 - Q1's source pin sits on the + row of both terminals, so each 10 A net runs straight across the
   board on both layers:
@@ -129,10 +129,11 @@ layouts sync from one circuit and the BOM above covers both.
   the wider pads; a sync that swaps the footprint would bring back the narrow ones.
 - Design rules are set for JLCPCB with margin: 0.15 mm track and space, 0.3 mm drill, 0.18 mm
   annular ring, 0.4 mm copper to edge.
-- Silkscreen: IN/OUT and +/− at the terminals. J3's pinout (BAT+, SW, GND) is on the back.
-  `JLCJLCJLCJLC` on the back marks where JLCPCB prints its order number.
-- Signal traces are routed by hand. Before ordering: route them, refill zones, run DRC to zero,
-  then export gerbers and drill files (e.g. with the JLC plugin into `production/`).
+- Silkscreen, all on the front: IN/OUT and +/− at the terminals, and B / S / G above J3's pins
+  1-3 (BAT+, SW, GND).
+- Signal traces are routed by hand. DRC is clean with every net connected. To order: refill
+  zones, rerun DRC, then export gerbers and drill files (e.g. with the JLC plugin into
+  `production/`).
 
 ## Repository layout
 
