@@ -11,8 +11,14 @@
 
 ## Status
 
-**Bare boards received** (v1.1, from JLCPCB, 2026-12-14). Not yet assembled or tested; see
+**First board assembled** (v1.1, from JLCPCB, 2026-12-14). Not yet tested; see
 [First-board checks](#first-board-checks).
+
+<p align="center">
+  <img src="PCB/assets/SwitchBoard-v1.1-assembled.jpg" alt="Photo of an assembled Switch Board v1.1: the white JST-XH switch header along the top edge, the upright blue resistors and black capacitors beside it, the 7805 regulator and yellow 470 nF capacitor on the right, the TO-220 P-channel MOSFET in the middle with the 2N7000 beside it, and grey WAGO lever terminals with orange levers for power in (left) and out (right)" width="70%">
+</p>
+
+The bare board, front and back:
 
 <p align="center">
   <img src="PCB/assets/SwitchBoard-v1.1-front-bare.jpg" alt="Photo of a bare Switch Board v1.1 from JLCPCB, front: blue solder mask with white silkscreen, unpopulated copper pads for J3 (B S G L) along the top, the R/C/U1/Q2 footprints in the middle, Q1 between the J1 IN and J2 OUT terminal footprints, an M3 hole in each corner, and the PunderWorks logo with SWITCH BOARD v1.1, 24V 10A MAX along the bottom" width="49%">
